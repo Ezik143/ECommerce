@@ -132,9 +132,6 @@ namespace ECommerce.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int?>("ParentCategoryId")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Slug")
                         .IsRequired()
                         .HasColumnType("text");
@@ -146,8 +143,6 @@ namespace ECommerce.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("CategoryId");
-
-                    b.HasIndex("ParentCategoryId");
 
                     b.HasIndex("Slug")
                         .IsUnique();
@@ -210,6 +205,8 @@ namespace ECommerce.Migrations
                         .HasColumnType("numeric");
 
                     b.HasKey("OrderItemId");
+
+                    b.HasIndex("ProductId");
 
                     b.ToTable("OrderItems");
                 });
@@ -320,14 +317,15 @@ namespace ECommerce.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("ECommerce.Model.Entity.Category", b =>
+            modelBuilder.Entity("ECommerce.Model.Entity.OrderItem", b =>
                 {
-                    b.HasOne("ECommerce.Model.Entity.Category", "ParentCategory")
-                        .WithMany("ChildCategories")
-                        .HasForeignKey("ParentCategoryId")
-                        .OnDelete(DeleteBehavior.Restrict);
+                    b.HasOne("ECommerce.Model.Entity.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.Navigation("ParentCategory");
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("ECommerce.Model.Entity.Product", b =>
@@ -347,11 +345,6 @@ namespace ECommerce.Migrations
                     b.Navigation("Category");
 
                     b.Navigation("Seller");
-                });
-
-            modelBuilder.Entity("ECommerce.Model.Entity.Category", b =>
-                {
-                    b.Navigation("ChildCategories");
                 });
 #pragma warning restore 612, 618
         }

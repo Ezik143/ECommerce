@@ -9,8 +9,7 @@ namespace ECommerce.Model.Dto.Profiles
     {
         public CategoryProfile()
         {
-            CreateMap<Category, CategoryResponse>()
-                .ForMember(dest => dest.Children, opt => opt.Ignore());
+            CreateMap<Category, CategoryResponse>();
 
             CreateMap<CreateCategoryRequest, Category>()
                 .ForMember(dest => dest.CreatedAt, opt => opt.MapFrom(_ => DateTime.UtcNow))

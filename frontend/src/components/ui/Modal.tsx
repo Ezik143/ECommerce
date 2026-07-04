@@ -11,18 +11,10 @@ interface ModalProps {
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
 }
 
-const sizeClasses: Record<string, string> = {
-  sm: 'modal-panel-sm',
-  md: '',
-  lg: 'modal-panel-lg',
-  xl: 'modal-panel-xl',
-  full: 'modal-panel-full',
-};
-
 export const Modal = ({ isOpen, onClose, title, children, size = 'md' }: ModalProps) => {
   const modalContent = (
     <Transition appear show={isOpen} as={Fragment}>
-      <Dialog as="div" style={{ position: 'relative', zIndex: 50 }} onClose={onClose}>
+      <Dialog as="div" className="relative z-50" onClose={onClose}>
         <Transition.Child
           as={Fragment}
           enter="ease-out duration-300"
@@ -32,11 +24,11 @@ export const Modal = ({ isOpen, onClose, title, children, size = 'md' }: ModalPr
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="modal-overlay" />
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
         </Transition.Child>
 
-        <div style={{ position: 'fixed', inset: 0, overflowY: 'auto' }}>
-          <div style={{ display: 'flex', minHeight: '100%', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
+        <div className="fixed inset-0 overflow-y-auto">
+          <div className="flex min-h-full items-center justify-center p-4">
             <Transition.Child
               as={Fragment}
               enter="ease-out duration-300"
@@ -46,13 +38,23 @@ export const Modal = ({ isOpen, onClose, title, children, size = 'md' }: ModalPr
               leaveFrom="opacity-100 scale-100"
               leaveTo="opacity-0 scale-95"
             >
-              <Dialog.Panel className={`modal-panel ${sizeClasses[size]}`}>
-                <div className="modal-header">
-                  <Dialog.Title as="h3" className="modal-title">
+              <Dialog.Panel className={`bg-bg-card border border-border rounded-2xl shadow-2xl p-6 transition-all ${
+                size === 'sm' ? 'max-w-md' : 
+                size === 'lg' ? 'max-w-4xl' : 
+                size === 'xl' ? 'max-w-6xl' : 
+                size === 'full' ? 'max-w-7xl' : 'max-w-xl'
+              }`}>
+                <div className="flex items-start justify-between mb-6">
+                  <Dialog.Title as="h3" className="font-heading text-xl text-text-primary">
                     {title}
                   </Dialog.Title>
-                  <button type="button" onClick={onClose} className="modal-close" aria-label="Close modal">
-                    <XMarkIcon />
+                  <button 
+                    type="button" 
+                    onClick={onClose} 
+                    className="p-1.5 rounded-lg text-text-muted hover:text-text-primary hover:bg-bg-elevated transition-all" 
+                    aria-label="Close modal"
+                  >
+                    <XMarkIcon className="w-5 h-5" />
                   </button>
                 </div>
                 <div>{children}</div>

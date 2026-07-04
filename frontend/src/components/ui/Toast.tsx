@@ -11,13 +11,6 @@ interface Toast {
   duration?: number;
 }
 
-const toastClasses: Record<ToastType, string> = {
-  success: 'toast-success',
-  error: 'toast-error',
-  warning: 'toast-warning',
-  info: 'toast-info',
-};
-
 const icons: Record<ToastType, React.ComponentType<{ className?: string }>> = {
   success: CheckCircleIcon,
   error: ExclamationCircleIcon,
@@ -50,12 +43,24 @@ export const useToast = (): ToastContextValue => {
 const ToastItem = ({ toast, onRemove }: { toast: Toast; onRemove: (id: string) => void }) => {
   const Icon = icons[toast.type];
 
+  const typeStyles = {
+    success: 'bg-success/10 border-success/30 text-success',
+    error: 'bg-error/10 border-error/30 text-error',
+    warning: 'bg-warning/10 border-warning/30 text-warning',
+    info: 'bg-info/10 border-info/30 text-info',
+  };
+
   return (
-    <div className={`toast ${toastClasses[toast.type]}`}>
-      <Icon className="toast-icon" />
-      <p className="toast-message">{toast.message}</p>
-      <button type="button" onClick={() => onRemove(toast.id)} className="toast-dismiss" aria-label="Dismiss">
-        <XMarkIcon style={{ width: '1rem', height: '1rem' }} />
+    <div className={`flex items-start gap-3 p-4 rounded-xl border shadow-lg backdrop-blur-md animate-slide-in ${typeStyles[toast.type]}`}>
+      <Icon className="w-5 h-5 shrink-0 mt-0.5" />
+      <p className="text-sm font-medium text-text-primary flex-1">{toast.message}</p>
+      <button 
+        type="button" 
+        onClick={() => onRemove(toast.id)} 
+        className="p-1 rounded-md hover:bg-black/10 transition-colors text-text-muted hover:text-text-primary" 
+        aria-label="Dismiss"
+      >
+        <XMarkIcon className="w-4 h-4" />
       </button>
     </div>
   );
@@ -67,9 +72,9 @@ const ToastContainer = ({ toasts, onRemove }: { toasts: Toast[]; onRemove: (id: 
   const container = document.getElementById('toast-portal');
 
   const content = (
-    <div className="toast-container">
+    <div className="fixed top-4 right-4 z-[1000] flex flex-col gap-3 w-full max-w-sm pointer-events-none">
       {toasts.map((toast) => (
-        <div key={toast.id} style={{ pointerEvents: 'auto' }}>
+        <div key={toast.id} className="pointer-events-auto">
           <ToastItem toast={toast} onRemove={onRemove} />
         </div>
       ))}

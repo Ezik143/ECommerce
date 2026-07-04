@@ -5,6 +5,10 @@ interface ImportMetaEnv {
   readonly VITE_AUTH0_CLIENT_ID: string;
   readonly VITE_AUTH0_AUDIENCE: string;
   readonly VITE_API_BASE_URL: string;
+  readonly DEV: boolean;
+  readonly PROD: boolean;
+  readonly MODE: string;
+  readonly BASE_URL: string;
 }
 
 interface ImportMeta {

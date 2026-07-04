@@ -52,16 +52,16 @@ const Layout = () => {
   const navLinks = isCustomer ? customerLinks : isSeller ? sellerLinks : [];
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="min-h-screen flex flex-col bg-canvas text-text-primary font-body">
       {!isPublicRoute && (
-        <header style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'var(--bg-secondary)', borderBottom: '1px solid var(--border-light)' }}>
-          <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '4rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
-              <Link to="/dashboard" style={{ fontFamily: 'var(--font-heading)', fontSize: 'var(--text-heading)', fontWeight: 700, color: 'var(--accent-gold)', textDecoration: 'none', flexShrink: 0 }}>
+        <header className="sticky top-0 z-50 w-full border-b border-border-light bg-canvas transition-all duration-300">
+          <div className="container mx-auto flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-8">
+              <Link to="/dashboard" className="font-heading text-xl font-bold text-accent-gold no-underline shrink-0 hover:opacity-90 transition-opacity">
                 Kintsugi
               </Link>
               {isAuthenticated && (
-                <nav style={{ display: 'none', alignItems: 'center', gap: '1.5rem' }} className="desktop-nav">
+                <nav className="hidden md:flex items-center gap-6">
                   {navLinks.map((link) => (
                     <NavLink key={link.label} {...link} />
                   ))}
@@ -69,39 +69,29 @@ const Layout = () => {
               )}
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div className="flex items-center gap-3 sm:gap-4">
               <ThemeToggle />
               {isAuthenticated && (
                 <>
                   {isCustomer && (
-                    <Link to="/cart" style={{ position: 'relative', color: 'var(--text-secondary)', transition: 'color 0.2s' }}
-                      className="cart-icon-link">
-                      <ShoppingCartIcon style={{ width: '1.5rem', height: '1.5rem' }} />
+                    <Link to="/cart" className="relative p-2 text-text-secondary hover:text-accent-gold transition-colors duration-200 group">
+                      <ShoppingCartIcon className="w-6 h-6" />
                       {itemCount > 0 && (
-                        <span style={{
-                          position: 'absolute', top: '-0.5rem', right: '-0.5rem',
-                          backgroundColor: 'var(--accent-gold)', color: 'var(--color-canvas)',
-                          fontSize: '0.75rem', fontWeight: 600,
-                          width: '1.25rem', height: '1.25rem',
-                          display: 'flex', alignItems: 'center', justifyContent: 'center',
-                          borderRadius: '50%'
-                        }}>
+                        <span className="absolute -top-1 -right-1 bg-accent-gold text-canvas text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full ring-2 ring-canvas">
                           {itemCount > 99 ? '99+' : itemCount}
                         </span>
                       )}
                     </Link>
                   )}
-                  <Menu as="div" style={{ position: 'relative', display: 'none' }} className="desktop-menu">
-                    <Menu.Button style={{
-                      display: 'flex', alignItems: 'center', gap: '0.375rem',
-                      color: 'var(--text-secondary)', fontSize: 'var(--text-caption)',
-                      fontFamily: 'var(--font-body)', fontWeight: 500,
-                      background: 'none', border: 'none', cursor: 'pointer',
-                      padding: '0.375rem 0.5rem', borderRadius: 'var(--radius-sm)',
-                      transition: 'color 0.2s, background 0.2s'
-                    }}>
-                      <span style={{ color: 'var(--accent-gold)', fontFamily: 'var(--font-body)' }}>{profile?.name || profile?.email}</span>
-                      <ChevronDownIcon style={{ width: '1rem', height: '1rem' }} />
+                  <Menu as="div" className="hidden md:block relative">
+                    <Menu.Button
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-text-secondary text-sm font-medium group transition-all duration-200 border-0"
+                      style={{ backgroundColor: 'var(--bg-secondary, #2A2422)' }}
+                    >
+                      <span className="text-accent-gold font-medium truncate max-w-[120px]">
+                        {profile?.name || profile?.email}
+                      </span>
+                      <ChevronDownIcon className="w-4 h-4 opacity-70 group-hover:opacity-100 transition-opacity" />
                     </Menu.Button>
                     <Transition
                       as={Fragment}
@@ -112,48 +102,44 @@ const Layout = () => {
                       leaveFrom="transform opacity-100 scale-100"
                       leaveTo="transform opacity-0 scale-95"
                     >
-                      <Menu.Items style={{
-                        position: 'absolute', right: 0, marginTop: '0.375rem',
-                        width: '12rem', transformOrigin: 'top right',
-                        background: 'var(--bg-card)', border: '1px solid var(--border)',
-                        borderRadius: 'var(--radius)', boxShadow: 'var(--shadow-elevated)',
-                        padding: '0.25rem 0', outline: 'none'
-                      }}>
-                        <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid var(--border-light)' }}>
-                          <p style={{ fontSize: 'var(--text-caption)', color: 'var(--text-primary)', fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <Menu.Items
+                        className="absolute right-0 mt-2 w-48 origin-top-right rounded-lg shadow-xl py-1 outline-none ring-1"
+                        style={{ backgroundColor: 'var(--bg-card, #332D2A)', border: '1px solid var(--border, #4A3F3A)' }}
+                      >
+                        <div className="px-4 py-3 border-b border-border-light">
+                          <p className="text-sm font-medium text-text-primary truncate">
                             {profile?.name || profile?.email}
                           </p>
-                          <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>{profile?.role}</p>
+                          <p className="text-xs text-text-muted">{profile?.role}</p>
                         </div>
                         <Menu.Item>
                           {({ active }) => (
-                            <Link to="/dashboard" style={{
-                              display: 'block', padding: '0.5rem 1rem', fontSize: 'var(--text-caption)',
-                              color: active ? 'var(--accent-gold)' : 'var(--text-secondary)',
-                              background: active ? 'var(--color-brand-light)' : 'transparent',
-                              textDecoration: 'none', transition: 'color 0.15s, background 0.15s'
-                            }}>
-                              Dashboard
-                            </Link>
+                              <Link
+                                to="/dashboard"
+                                className={`${active
+                                  ? 'text-accent-gold'
+                                  : 'text-text-secondary hover:text-text-primary'
+                                } block px-4 py-2 text-sm transition-colors`}
+                              >
+                                Dashboard
+                              </Link>
                           )}
                         </Menu.Item>
                         <Menu.Item>
-                          <LoginButton />
+                          <div className="px-4 py-2">
+                            <LoginButton />
+                          </div>
                         </Menu.Item>
                       </Menu.Items>
                     </Transition>
                   </Menu>
                   <button
-                    style={{
-                      display: 'block', background: 'none', border: 'none',
-                      color: 'var(--text-secondary)', cursor: 'pointer'
-                    }}
+                    className="md:hidden p-2 text-text-secondary hover:text-text-primary transition-colors"
                     type="button"
-                    className="mobile-menu-btn"
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                     aria-label="Toggle menu"
                   >
-                    {mobileMenuOpen ? <XMarkIcon style={{ width: '1.5rem', height: '1.5rem' }} /> : <Bars3Icon style={{ width: '1.5rem', height: '1.5rem' }} />}
+                    {mobileMenuOpen ? <XMarkIcon className="w-6 h-6" /> : <Bars3Icon className="w-6 h-6" />}
                   </button>
                 </>
               )}
@@ -161,15 +147,13 @@ const Layout = () => {
           </div>
 
           {mobileMenuOpen && (
-            <div style={{ borderTop: '1px solid var(--border-light)', background: 'var(--bg-card)' }}>
-              <div style={{ padding: '1rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            <div className="md:hidden border-t border-border-light bg-bg-card animate-fade-in">
+              <div className="p-4 flex flex-col gap-3">
                 {navLinks.map((link) => (
                   <NavLink key={link.label} {...link} onClick={() => setMobileMenuOpen(false)} />
                 ))}
-                <Link to="/dashboard" className="nav-link" onClick={() => setMobileMenuOpen(false)}>
-                  Dashboard
-                </Link>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <NavLink to="/dashboard" label="Dashboard" onClick={() => setMobileMenuOpen(false)} />
+                <div className="flex items-center justify-between pt-3 border-t border-border-light">
                   <LoginButton />
                   <ThemeToggle />
                 </div>
@@ -178,21 +162,12 @@ const Layout = () => {
           )}
         </header>
       )}
-      <main className="container page-wrapper" style={{ flex: 1 }}>
+      <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
         <Outlet />
       </main>
-      <footer className="footer">
-        Kintsugi · curated commerce
+      <footer className="border-t border-border-light py-6 text-center text-xs text-text-muted font-medium tracking-wide">
+        Kintsugi &middot; curated commerce
       </footer>
-
-      <style>{`
-        @media (min-width: 768px) {
-          .desktop-nav { display: flex !important; }
-          .desktop-menu { display: block !important; }
-          .mobile-menu-btn { display: none !important; }
-          .cart-icon-link:hover { color: var(--accent-gold) !important; }
-        }
-      `}</style>
     </div>
   );
 };

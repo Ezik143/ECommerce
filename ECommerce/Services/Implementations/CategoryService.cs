@@ -18,16 +18,12 @@ public class CategoryService : ICategoryService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<CategoryResponse>> GetAllCategoriesAsync(int? parentId = null)
+    public async Task<IEnumerable<CategoryResponse>> GetAllCategoriesAsync()
     {
-        var query = _context.Categories.AsQueryable();
+        var entities = await _context.Categories
+            .OrderBy(c => c.SortOrder)
+            .ToListAsync();
 
-        if (parentId.HasValue)
-            query = query.Where(c => c.ParentCategoryId == parentId.Value);
-        else
-            query = query.Where(c => c.ParentCategoryId == null);
-
-        var entities = await query.OrderBy(c => c.SortOrder).ToListAsync();
         return _mapper.Map<List<CategoryResponse>>(entities);
     }
 
@@ -39,65 +35,10 @@ public class CategoryService : ICategoryService
         return _mapper.Map<CategoryResponse>(entity);
     }
 
-    public async Task<IEnumerable<CategoryResponse>> GetCategoryTreeAsync()
+    public async Task<IEnumerable<ProductResponse>> GetProductsByCategoryAsync(int id)
     {
-        var allCategories = await _context.Categories
-            .OrderBy(c => c.SortOrder)
-            .ToListAsync();
-
-        var mapped = _mapper.Map<List<CategoryResponse>>(allCategories);
-        var lookup = mapped.ToDictionary(c => c.CategoryId);
-        var roots = new List<CategoryResponse>();
-
-        foreach (var cat in mapped)
-        {
-            if (cat.ParentCategoryId.HasValue && lookup.TryGetValue(cat.ParentCategoryId.Value, out var parent))
-                parent.Children.Add(cat);
-            else
-                roots.Add(cat);
-        }
-
-        return roots;
-    }
-
-    public async Task<IEnumerable<CategoryResponse>> GetChildrenAsync(int id)
-    {
-        var entities = await _context.Categories
-            .Where(c => c.ParentCategoryId == id)
-            .OrderBy(c => c.SortOrder)
-            .ToListAsync();
-
-        return _mapper.Map<List<CategoryResponse>>(entities);
-    }
-
-    public async Task<IEnumerable<CategoryResponse>> GetAncestorsAsync(int id)
-    {
-        var ancestors = new List<CategoryResponse>();
-        var current = await _context.Categories.FindAsync(id);
-
-        while (current?.ParentCategoryId != null)
-        {
-            current = await _context.Categories.FindAsync(current.ParentCategoryId.Value);
-            if (current != null)
-                ancestors.Insert(0, _mapper.Map<CategoryResponse>(current));
-        }
-
-        return ancestors;
-    }
-
-    public async Task<IEnumerable<ProductResponse>> GetProductsByCategoryAsync(int id, bool includeSubcategories = false)
-    {
-        List<int> categoryIds = new() { id };
-
-        if (includeSubcategories)
-        {
-            var allCategories = await _context.Categories.ToListAsync();
-            var childIds = GetDescendantIds(allCategories, id);
-            categoryIds.AddRange(childIds);
-        }
-
         var products = await _context.Products
-            .Where(p => categoryIds.Contains(p.CategoryId))
+            .Where(p => p.CategoryId == id)
             .ToListAsync();
 
         return _mapper.Map<List<ProductResponse>>(products);
@@ -119,6 +60,7 @@ public class CategoryService : ICategoryService
 
         _mapper.Map(request, entity);
         await _context.SaveChangesAsync();
+
         return _mapper.Map<CategoryResponse>(entity);
     }
 
@@ -131,17 +73,5 @@ public class CategoryService : ICategoryService
         _context.Categories.Remove(entity);
         await _context.SaveChangesAsync();
         return true;
-    }
-
-    private static List<int> GetDescendantIds(List<Category> allCategories, int parentId)
-    {
-        var ids = new List<int>();
-        var children = allCategories.Where(c => c.ParentCategoryId == parentId).ToList();
-        foreach (var child in children)
-        {
-            ids.Add(child.CategoryId);
-            ids.AddRange(GetDescendantIds(allCategories, child.CategoryId));
-        }
-        return ids;
     }
 }

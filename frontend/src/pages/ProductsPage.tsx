@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useReducer } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { MagnifyingGlassIcon, XMarkIcon } from '@heroicons/react/20/solid';
+import { XMarkIcon } from '@heroicons/react/20/solid';
 import { productApi } from '../services/productApi';
 import { useCart } from '../hooks/useCart';
 import { useUserProfile } from '../hooks/useUserProfile';
@@ -87,13 +87,13 @@ export const ProductsPage = () => {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', gap: '1.5rem' }}>
-        <div style={{ width: '14rem', flexShrink: 0, display: 'none' }} className="sidebar-desktop">
+      <div className="flex gap-6">
+        <div className="hidden md:block w-64 shrink-0">
           <LoadingSkeleton variant="text" />
         </div>
-        <div style={{ flex: 1 }}>
-          <h1 className="page-title">Products</h1>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))', gap: '1.5rem' }}>
+        <div className="flex-1">
+          <h1 className="page-title mb-6">Products</h1>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {[...Array(8)].map((_, i) => (
               <LoadingSkeleton key={i} variant="product-card" />
             ))}
@@ -105,48 +105,49 @@ export const ProductsPage = () => {
 
   if (error) {
     return (
-      <div style={{ textAlign: 'center', padding: '3rem 0' }}>
-        <p style={{ color: 'var(--error)', marginBottom: '1rem' }}>{error}</p>
-        <button type="button" onClick={fetchData} className="btn btn-primary">Retry</button>
+      <div className="text-center py-12">
+        <p className="text-error mb-4 font-medium">{error}</p>
+        <button type="button" onClick={fetchData} className="btn btn-primary px-6 py-2 rounded-lg">Retry</button>
       </div>
     );
   }
 
   return (
-    <div style={{ display: 'flex', gap: '1.5rem' }}>
-      <aside style={{ width: '14rem', flexShrink: 0, display: 'none' }} className="sidebar-desktop">
+    <div className="flex gap-6">
+      <aside className="hidden md:block w-64 shrink-0">
         <CategoryTree activeCategoryId={selectedCategory} />
       </aside>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <h1 className="page-title" style={{ marginBottom: 0 }}>Products</h1>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }} className="filters-row">
-            <div style={{ position: 'relative', flex: 1 }}>
-              <MagnifyingGlassIcon style={{ position: 'absolute', left: '0.75rem', top: '50%', transform: 'translateY(-50%)', width: '1.25rem', height: '1.25rem', color: 'var(--text-muted)' }} />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search products..."
-                aria-label="Search products"
-                className="input"
-                style={{ paddingLeft: '2.5rem' }}
-              />
+      <div className="flex-1 min-w-0">
+        <div className="flex flex-col gap-4 mb-8">
+          <h1 className="page-title mb-0">Products</h1>
+          <div className="flex flex-col sm:flex-row gap-3 items-center">
+            <div className="relative flex-1 w-full group">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchQuery(e.target.value)}
+                  placeholder="Search products..."
+                  aria-label="Search products"
+                  className="input w-full pl-4 pr-10 py-2.5 bg-bg-secondary border border-border rounded-lg text-text-primary outline-none focus:border-accent-gold focus:ring-2 focus:ring-accent-gold/20 transition-all"
+                />
               {searchQuery && (
-                <button type="button"
+                <button 
+                  type="button"
                   onClick={() => setSearchQuery('')}
-                  style={{ position: 'absolute', right: '0.75rem', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', background: 'none', border: 'none', cursor: 'pointer' }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary transition-colors"
                 >
-                  <XMarkIcon style={{ width: '1.25rem', height: '1.25rem' }} />
+                  <XMarkIcon className="w-5 h-5" />
                 </button>
               )}
             </div>
             {hasActiveFilters && (
-              <div style={{ display: 'flex', gap: '0.5rem' }}>
-                <button type="button" onClick={clearFilters} className="btn btn-secondary btn-sm">
-                  Clear Filters
-                </button>
-              </div>
+              <button 
+                type="button" 
+                onClick={clearFilters} 
+                className="whitespace-nowrap px-4 py-2.5 text-sm font-medium border border-border text-text-secondary hover:text-text-primary hover:bg-bg-elevated rounded-lg transition-all"
+              >
+                Clear Filters
+              </button>
             )}
           </div>
         </div>
@@ -158,8 +159,8 @@ export const ProductsPage = () => {
             actionLabel={hasActiveFilters ? 'Clear Filters' : undefined}
           />
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))', gap: '1.5rem' }}>
-            {filteredProducts.map((product, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredProducts.map((product: ProductResponse, i: number) => (
               <div key={product.productId} className={`animate-fade-in-up stagger-${(i % 8) + 1}`}>
                 <ProductCard
                   product={product}
@@ -172,15 +173,6 @@ export const ProductsPage = () => {
           </div>
         )}
       </div>
-
-      <style>{`
-        @media (min-width: 640px) {
-          .filters-row { flex-direction: row !important; align-items: center !important; }
-        }
-        @media (min-width: 768px) {
-          .sidebar-desktop { display: block !important; }
-        }
-      `}</style>
     </div>
   );
 };
