@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react'
+import { useState, useCallback, lazy, Suspense } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth0'
 import { Preloader } from '../components/landing/Preloader'
@@ -25,12 +25,6 @@ const Home = () => {
   const { isAuthenticated, isLoading, loginWithRedirect } = useAuth()
   const navigate = useNavigate()
 
-  useEffect(() => {
-    if (preloaderDone && isAuthenticated) {
-      navigate('/dashboard', { replace: true })
-    }
-  }, [preloaderDone, isAuthenticated, navigate])
-
   const handleCta = useCallback(() => {
     if (isAuthenticated) {
       navigate('/dashboard')
@@ -49,10 +43,6 @@ const Home = () => {
         <div className="spinner spinner-lg"></div>
       </div>
     )
-  }
-
-  if (preloaderDone && isAuthenticated) {
-    return null
   }
 
   return (

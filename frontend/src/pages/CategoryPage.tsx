@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useReducer } from 'react';
+import { useEffect, useCallback, useReducer } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { categoryApi } from '../services/categoryApi';
 import { productApi } from '../services/productApi';
@@ -13,13 +13,12 @@ import type { CategoryResponse, ProductResponse } from '../types/api';
 
 interface CategoryState {
   category: CategoryResponse | null;
-  subcategories: CategoryResponse[];
   products: ProductResponse[];
   loading: boolean;
 }
 
 const initialCategoryState: CategoryState = {
-  category: null, subcategories: [], products: [], loading: true,
+  category: null, products: [], loading: true,
 };
 
 function categoryReducer(state: CategoryState, action: Partial<CategoryState>): CategoryState {
@@ -31,33 +30,22 @@ export const CategoryPage = () => {
   const { profile } = useUserProfile();
   const { addToCart, loading: cartLoading } = useCart();
 
-  const [selectedSubcategory, setSelectedSubcategory] = useState<number | null>(null);
-  const [{ category, subcategories, products, loading }, dispatch] = useReducer(categoryReducer, initialCategoryState);
+  const [{ category, products, loading }, dispatch] = useReducer(categoryReducer, initialCategoryState);
 
   const fetchData = useCallback(async () => {
     if (!slug) return;
     try {
       dispatch({ loading: true });
-      const tree = await categoryApi.getTree();
-      const findCat = (cats: CategoryResponse[]): CategoryResponse | null => {
-        for (const c of cats) {
-          if (c.slug === slug) return c;
-          if (c.children.length > 0) {
-            const found = findCat(c.children);
-            if (found) return found;
-          }
-        }
-        return null;
-      };
-      const found = findCat(tree);
+      const allCategories = await categoryApi.getAll();
+      const found = allCategories.find(c => c.slug === slug) || null;
+
       if (!found) {
         dispatch({ loading: false });
         return;
       }
 
-      const children = await categoryApi.getChildren(found.categoryId);
       const prods = await productApi.getAll(found.categoryId);
-      dispatch({ category: found, subcategories: children, products: prods, loading: false });
+      dispatch({ category: found, products: prods, loading: false });
     } catch {
       dispatch({ loading: false });
     }
@@ -66,17 +54,6 @@ export const CategoryPage = () => {
   useEffect(() => {
     fetchData();
   }, [fetchData]);
-
-  const handleSubcategoryClick = useCallback(async (subcategoryId: number | null) => {
-    setSelectedSubcategory(subcategoryId);
-    if (subcategoryId !== null) {
-      const prods = await productApi.getAll(subcategoryId);
-      dispatch({ products: prods });
-    } else if (category) {
-      const prods = await productApi.getAll(category.categoryId);
-      dispatch({ products: prods });
-    }
-  }, [category]);
 
   const isCustomer = profile?.role === 'Customer';
 
@@ -115,26 +92,6 @@ export const CategoryPage = () => {
         <h1 className="page-title" style={{ marginTop: '0.5rem' }}>{category.name}</h1>
         {category.description && (
           <p style={{ color: 'var(--text-secondary)', fontSize: 'var(--text-caption)', marginBottom: '1.5rem' }}>{category.description}</p>
-        )}
-
-        {subcategories.length > 0 && (
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
-            <button type="button"
-              onClick={() => handleSubcategoryClick(null)}
-              className={`btn btn-sm ${selectedSubcategory === null ? 'btn-primary' : 'btn-secondary'}`}
-            >
-              All
-            </button>
-            {subcategories.map((sub) => (
-              <button type="button"
-                key={sub.categoryId}
-                onClick={() => handleSubcategoryClick(sub.categoryId)}
-                className={`btn btn-sm ${selectedSubcategory === sub.categoryId ? 'btn-primary' : 'btn-secondary'}`}
-              >
-                {sub.name}
-              </button>
-            ))}
-          </div>
         )}
 
         {products.length === 0 ? (

@@ -17,9 +17,9 @@ namespace ECommerce.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllCategories([FromQuery] int? parentId)
+        public async Task<IActionResult> GetAllCategories()
         {
-            var result = await _categoryService.GetAllCategoriesAsync(parentId);
+            var result = await _categoryService.GetAllCategoriesAsync();
             return Ok(result);
         }
 
@@ -32,31 +32,10 @@ namespace ECommerce.Controllers
             return Ok(result);
         }
 
-        [HttpGet("tree")]
-        public async Task<IActionResult> GetCategoryTree()
-        {
-            var result = await _categoryService.GetCategoryTreeAsync();
-            return Ok(result);
-        }
-
-        [HttpGet("{id}/children")]
-        public async Task<IActionResult> GetChildren(int id)
-        {
-            var result = await _categoryService.GetChildrenAsync(id);
-            return Ok(result);
-        }
-
-        [HttpGet("{id}/ancestors")]
-        public async Task<IActionResult> GetAncestors(int id)
-        {
-            var result = await _categoryService.GetAncestorsAsync(id);
-            return Ok(result);
-        }
-
         [HttpGet("{id}/products")]
-        public async Task<IActionResult> GetProductsByCategory(int id, [FromQuery] bool includeSubcategories = false)
+        public async Task<IActionResult> GetProductsByCategory(int id)
         {
-            var result = await _categoryService.GetProductsByCategoryAsync(id, includeSubcategories);
+            var result = await _categoryService.GetProductsByCategoryAsync(id);
             return Ok(result);
         }
 

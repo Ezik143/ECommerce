@@ -1,14 +1,15 @@
 interface LoadingSkeletonProps {
   variant?: 'card' | 'table-row' | 'product-card' | 'text';
   className?: string;
+  width?: string;
 }
 
-export const LoadingSkeleton = ({ variant = 'card', className = '' }: LoadingSkeletonProps) => {
+export const LoadingSkeleton = ({ variant = 'card', className = '', width }: LoadingSkeletonProps) => {
   if (variant === 'product-card') {
     return (
-      <div className="product-card">
+      <div className={`flex flex-col bg-bg-card border border-border rounded-xl overflow-hidden ${className}`}>
         <div className="skeleton skeleton-image" />
-        <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
+        <div className="p-4 flex flex-col gap-2.5">
           <div className="skeleton skeleton-md" style={{ width: '75%' }} />
           <div className="skeleton skeleton-sm" style={{ width: '50%' }} />
           <div className="skeleton skeleton-sm" style={{ width: '33%' }} />
@@ -19,23 +20,23 @@ export const LoadingSkeleton = ({ variant = 'card', className = '' }: LoadingSke
   }
 
   if (variant === 'text') {
-    return <div className={className}><div className="skeleton skeleton-sm" style={{ width: '60%' }} /></div>;
+    return <div className={className}><div className="skeleton skeleton-sm" style={{ width: width || '60%' }} /></div>;
   }
 
   if (variant === 'table-row') {
     return (
-      <tr className={className} style={{ borderBottom: '1px solid var(--border-light)' }}>
-        <td style={{ padding: '0.75rem 1rem' }}><div className="skeleton skeleton-sm" style={{ width: '5rem' }} /></td>
-        <td style={{ padding: '0.75rem 1rem' }}><div className="skeleton skeleton-sm" style={{ width: '8rem' }} /></td>
-        <td style={{ padding: '0.75rem 1rem' }}><div className="skeleton skeleton-sm" style={{ width: '4rem' }} /></td>
-        <td style={{ padding: '0.75rem 1rem' }}><div className="skeleton skeleton-sm" style={{ width: '6rem' }} /></td>
-        <td style={{ padding: '0.75rem 1rem' }}><div className="skeleton skeleton-sm" style={{ width: '5rem' }} /></td>
+      <tr className={`border-b border-border-light ${className}`}>
+        <td className="p-3 px-4"><div className="skeleton skeleton-sm" style={{ width: '5rem' }} /></td>
+        <td className="p-3 px-4"><div className="skeleton skeleton-sm" style={{ width: '8rem' }} /></td>
+        <td className="p-3 px-4"><div className="skeleton skeleton-sm" style={{ width: '4rem' }} /></td>
+        <td className="p-3 px-4"><div className="skeleton skeleton-sm" style={{ width: '6rem' }} /></td>
+        <td className="p-3 px-4"><div className="skeleton skeleton-sm" style={{ width: '5rem' }} /></td>
       </tr>
     );
   }
 
   return (
-    <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+    <div className={`card flex flex-col gap-2 ${className}`}>
       <div className="skeleton skeleton-md" style={{ width: '75%' }} />
       <div className="skeleton skeleton-sm" style={{ width: '50%' }} />
       <div className="skeleton skeleton-sm" style={{ width: '33%' }} />

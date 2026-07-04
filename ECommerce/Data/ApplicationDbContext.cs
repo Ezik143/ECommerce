@@ -27,11 +27,6 @@ namespace ECommerce.Data
             {
                 entity.HasIndex(c => c.Slug)
                     .IsUnique();
-
-                entity.HasOne(c => c.ParentCategory)
-                    .WithMany(c => c.ChildCategories)
-                    .HasForeignKey(c => c.ParentCategoryId)
-                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<Product>(entity =>

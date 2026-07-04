@@ -1,11 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    './src/pages/Home.tsx',
-    './src/components/landing/**/*.{ts,tsx}',
+    './index.html',
+    './src/**/*.{js,ts,jsx,tsx}',
   ],
   corePlugins: {
-    preflight: false,
+    preflight: true,
   },
   theme: {
     extend: {

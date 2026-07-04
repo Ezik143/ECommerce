@@ -15,7 +15,7 @@ async function initApp() {
         domain={authConfig.domain}
         clientId={authConfig.clientId}
         authorizationParams={{
-          redirect_uri: window.location.origin,
+          redirect_uri: window.location.origin + '/',
           audience: authConfig.audience,
           scope: 'openid profile email',
         }}
@@ -28,5 +28,6 @@ async function initApp() {
     </React.StrictMode>
   );
 }
+
 
 initApp();

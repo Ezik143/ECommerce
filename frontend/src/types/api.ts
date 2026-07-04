@@ -1,6 +1,5 @@
 export interface CategoryResponse {
   categoryId: number;
-  parentCategoryId: number | null;
   name: string;
   slug: string;
   description: string | null;
@@ -9,7 +8,6 @@ export interface CategoryResponse {
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
-  children: CategoryResponse[];
 }
 
 export interface CreateCategoryRequest {
@@ -17,7 +15,6 @@ export interface CreateCategoryRequest {
   slug: string;
   description?: string;
   imageUrl?: string;
-  parentCategoryId?: number | null;
   sortOrder?: number;
 }
 
@@ -26,7 +23,6 @@ export interface UpdateCategoryRequest {
   slug: string;
   description?: string;
   imageUrl?: string;
-  parentCategoryId?: number | null;
   sortOrder?: number;
   isActive?: boolean;
 }

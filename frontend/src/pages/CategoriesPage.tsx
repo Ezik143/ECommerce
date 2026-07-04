@@ -6,7 +6,6 @@ import { EmptyState } from '../components/ui/EmptyState';
 import type { CategoryResponse } from '../types/api';
 
 const CategoryCard = ({ category }: { category: CategoryResponse }) => {
-  const subCount = category.children.length;
   const imageUrl = category.imageUrl || 'https://via.placeholder.com/400x250?text=No+Image';
 
   return (
@@ -14,11 +13,6 @@ const CategoryCard = ({ category }: { category: CategoryResponse }) => {
       <div className="product-card category-card">
         <div className="product-card-image" style={{ aspectRatio: '16/9' }}>
           <img src={imageUrl} alt={category.name} loading="lazy" />
-          {subCount > 0 && (
-            <span className="product-card-badge badge badge-default">
-              {subCount} {subCount === 1 ? 'subcategory' : 'subcategories'}
-            </span>
-          )}
         </div>
         <div className="product-card-body">
           <h3 className="product-card-name">{category.name}</h3>
@@ -44,8 +38,8 @@ export const CategoriesPage = () => {
     try {
       setLoading(true);
       setError(null);
-      const tree = await categoryApi.getTree();
-      setCategories(tree);
+      const allCategories = await categoryApi.getAll();
+      setCategories(allCategories);
     } catch {
       setError('Failed to load categories');
     } finally {

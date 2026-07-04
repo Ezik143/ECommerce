@@ -2,9 +2,8 @@ import { api } from './api';
 import type { CategoryResponse, CreateCategoryRequest, UpdateCategoryRequest } from '../types/api';
 
 export const categoryApi = {
-  getAll: async (parentId?: number | null): Promise<CategoryResponse[]> => {
-    const params = parentId !== undefined && parentId !== null ? { parentId } : {};
-    const response = await api.get<CategoryResponse[]>('/api/Category', { params });
+  getAll: async (): Promise<CategoryResponse[]> => {
+    const response = await api.get<CategoryResponse[]>('/api/Category');
     return response.data;
   },
 
@@ -13,25 +12,8 @@ export const categoryApi = {
     return response.data;
   },
 
-  getTree: async (): Promise<CategoryResponse[]> => {
-    const response = await api.get<CategoryResponse[]>('/api/Category/tree');
-    return response.data;
-  },
-
-  getChildren: async (id: number): Promise<CategoryResponse[]> => {
-    const response = await api.get<CategoryResponse[]>(`/api/Category/${id}/children`);
-    return response.data;
-  },
-
-  getAncestors: async (id: number): Promise<CategoryResponse[]> => {
-    const response = await api.get<CategoryResponse[]>(`/api/Category/${id}/ancestors`);
-    return response.data;
-  },
-
-  getCategoryProducts: async (id: number, includeSubcategories = false): Promise<any[]> => {
-    const response = await api.get<any[]>(`/api/Category/${id}/products`, {
-      params: { includeSubcategories }
-    });
+  getCategoryProducts: async (id: number): Promise<any[]> => {
+    const response = await api.get<any[]>(`/api/Category/${id}/products`);
     return response.data;
   },
 
