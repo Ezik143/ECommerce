@@ -405,3 +405,6 @@ frontend/vite.err
 frontend/vite.err.log
 frontend/vite.log
 frontend/node_modules/.cache/
+
+# Frontend environment (contains local config, not a template)
+frontend/.env
