@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { categoryApi } from '../services/categoryApi';
 import { LoadingSkeleton } from '../components/ui/LoadingSkeleton';
 import { EmptyState } from '../components/ui/EmptyState';
+import { PLACEHOLDER } from '../components/ui/PlaceholderImage';
 import type { CategoryResponse } from '../types/api';
 
 const CategoryCard = ({ category }: { category: CategoryResponse }) => {
-  const imageUrl = category.imageUrl || 'https://via.placeholder.com/400x250?text=No+Image';
+  const imageUrl = category.imageUrl || PLACEHOLDER.LG;
 
   return (
     <Link to={`/categories/${category.slug}`} style={{ textDecoration: 'none', display: 'block' }}>

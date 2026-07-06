@@ -5,6 +5,7 @@ import { productApi } from '../services/productApi';
 import { useCart } from '../hooks/useCart';
 import { useUserProfile } from '../hooks/useUserProfile';
 import { LoadingSkeleton } from '../components/ui/LoadingSkeleton';
+import { PLACEHOLDER } from '../components/ui/PlaceholderImage';
 import type { ProductResponse } from '../types/api';
 
 interface DetailState {
@@ -72,7 +73,7 @@ export const ProductDetailPage = () => {
     );
   }
 
-  const imageUrl = product.imageUrl || 'https://via.placeholder.com/600x400?text=No+Image';
+  const imageUrl = product.imageUrl || PLACEHOLDER.XL;
   const listedDate = new Date(product.createdAt).toLocaleDateString('en-US', {
     year: 'numeric', month: 'long', day: 'numeric',
   });

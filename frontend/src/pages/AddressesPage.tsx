@@ -71,8 +71,8 @@ export const AddressesPage = () => {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <h1 className="page-title">My Addresses</h1>
-        <LoadingSkeleton variant="table-row" />
-        <LoadingSkeleton variant="table-row" />
+        <LoadingSkeleton variant="card" />
+        <LoadingSkeleton variant="card" />
       </div>
     );
   }

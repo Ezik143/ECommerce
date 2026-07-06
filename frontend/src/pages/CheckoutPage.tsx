@@ -10,6 +10,7 @@ import { Modal } from '../components/ui/Modal';
 import { EmptyState } from '../components/ui/EmptyState';
 import { LoadingSkeleton } from '../components/ui/LoadingSkeleton';
 import { FieldError } from '../components/ui/FieldError';
+import { PLACEHOLDER } from '../components/ui/PlaceholderImage';
 import { addressSchema, type AddressFormData } from '../schemas/address';
 
 const PAYMENT_METHODS = [
@@ -261,7 +262,7 @@ export const CheckoutPage = () => {
                   <div key={item.cartItemId} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                       <Link to={`/products/${item.productId}`} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-                        <img src={item.product?.imageUrl || 'https://via.placeholder.com/48x48?text=No+Image'} alt={item.product?.name || 'Product'} style={{ width: '3rem', height: '3rem', objectFit: 'cover', borderRadius: 'var(--radius-sm)' }} />
+                        <img src={item.product?.imageUrl || PLACEHOLDER.SM} alt={item.product?.name || 'Product'} style={{ width: '3rem', height: '3rem', objectFit: 'cover', borderRadius: 'var(--radius-sm)' }} />
                         <div>
                           <p style={{ fontSize: 'var(--text-caption)', color: 'var(--text-primary)', fontWeight: 500 }}>{item.product?.name}</p>
                           <p style={{ fontSize: 'var(--text-xs)', color: 'var(--text-muted)' }}>Qty: {item.quantity}</p>

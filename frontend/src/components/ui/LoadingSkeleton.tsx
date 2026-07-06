@@ -25,13 +25,13 @@ export const LoadingSkeleton = ({ variant = 'card', className = '', width }: Loa
 
   if (variant === 'table-row') {
     return (
-      <tr className={`border-b border-border-light ${className}`}>
-        <td className="p-3 px-4"><div className="skeleton skeleton-sm" style={{ width: '5rem' }} /></td>
-        <td className="p-3 px-4"><div className="skeleton skeleton-sm" style={{ width: '8rem' }} /></td>
-        <td className="p-3 px-4"><div className="skeleton skeleton-sm" style={{ width: '4rem' }} /></td>
-        <td className="p-3 px-4"><div className="skeleton skeleton-sm" style={{ width: '6rem' }} /></td>
-        <td className="p-3 px-4"><div className="skeleton skeleton-sm" style={{ width: '5rem' }} /></td>
-      </tr>
+      <div className={`flex border-b border-border-light ${className}`}>
+        <div className="p-3 px-4 flex-1"><div className="skeleton skeleton-sm" style={{ width: '5rem' }} /></div>
+        <div className="p-3 px-4 w-24 text-right"><div className="skeleton skeleton-sm" style={{ width: '4rem', marginLeft: 'auto' }} /></div>
+        <div className="p-3 px-4 w-32 text-center"><div className="skeleton skeleton-sm" style={{ width: '3rem', margin: '0 auto' }} /></div>
+        <div className="p-3 px-4 w-24 text-right"><div className="skeleton skeleton-sm" style={{ width: '4rem', marginLeft: 'auto' }} /></div>
+        <div className="p-3 px-4 w-20"><div className="skeleton skeleton-sm" style={{ width: '2rem' }} /></div>
+      </div>
     );
   }
 

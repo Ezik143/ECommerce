@@ -46,7 +46,7 @@ export const OrdersPage = () => {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         <h1 className="page-title">My Orders</h1>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-          {[...Array(3)].map((_, i) => <LoadingSkeleton key={i} variant="table-row" />)}
+          {[...Array(3)].map((_, i) => <LoadingSkeleton key={i} variant="card" />)}
         </div>
       </div>
     );

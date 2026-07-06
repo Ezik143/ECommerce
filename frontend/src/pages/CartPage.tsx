@@ -5,6 +5,7 @@ import { useCart } from '../hooks/useCart';
 import { EmptyState } from '../components/ui/EmptyState';
 import { LoadingSkeleton } from '../components/ui/LoadingSkeleton';
 import { QuantityStepper } from '../components/ui/QuantityStepper';
+import { PLACEHOLDER } from '../components/ui/PlaceholderImage';
 
 export const CartPage = () => {
   const navigate = useNavigate();
@@ -43,22 +44,16 @@ export const CartPage = () => {
       <div>
         <h1 className="page-title">Shopping Cart</h1>
         <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead className="table-header">
-              <tr>
-                <th>Product</th>
-                <th>Price</th>
-                <th>Quantity</th>
-                <th>Total</th>
-                <th aria-label="Actions"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {[...Array(3)].map((_, i) => (
-                <LoadingSkeleton key={i} variant="table-row" />
-              ))}
-            </tbody>
-          </table>
+          <div className="table-header" style={{ display: 'flex', padding: '0.75rem 1rem', fontSize: 'var(--text-xs)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
+            <div style={{ flex: 1 }}>Product</div>
+            <div style={{ width: '6rem', textAlign: 'right' }}>Price</div>
+            <div style={{ width: '8rem', textAlign: 'center' }}>Quantity</div>
+            <div style={{ width: '6rem', textAlign: 'right' }}>Total</div>
+            <div style={{ width: '5rem' }}></div>
+          </div>
+          {[...Array(3)].map((_, i) => (
+            <LoadingSkeleton key={i} variant="table-row" />
+          ))}
         </div>
       </div>
     );
@@ -100,7 +95,7 @@ export const CartPage = () => {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                         <Link to={`/products/${item.productId}`} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
                           <img
-                            src={item.product?.imageUrl || 'https://via.placeholder.com/80x60?text=No+Image'}
+                            src={item.product?.imageUrl || PLACEHOLDER.MD}
                             alt={item.product?.name || 'Product'}
                             style={{ width: '3.5rem', height: '3.5rem', objectFit: 'cover', borderRadius: 'var(--radius-sm)' }}
                           />
