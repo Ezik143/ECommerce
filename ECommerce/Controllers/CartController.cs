@@ -45,9 +45,9 @@ namespace ECommerce.Controllers
 
         private async Task<int?> GetCurrentUserId()
         {
-            var auth0UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-            if (auth0UserId == null) return null;
-            return await _userService.GetUserIdByAuth0IdAsync(auth0UserId);
+            var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+            if (supabaseUserId == null) return null;
+            return await _userService.GetUserIdBySupabaseIdAsync(supabaseUserId);
         }
     }
 }

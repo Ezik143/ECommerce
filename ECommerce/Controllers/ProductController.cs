@@ -86,9 +86,9 @@ namespace ECommerce.Controllers
                 if (request == null)
                     return BadRequest(new { message = "Product data is required." });
 
-                var auth0UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-                var currentUser = auth0UserId != null
-                    ? await _context.User.FirstOrDefaultAsync(u => u.Auth0Id == auth0UserId)
+                var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+                var currentUser = supabaseUserId != null
+                    ? await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId)
                     : null;
                 if (currentUser == null)
                     return Unauthorized(new { message = "Seller account not found." });

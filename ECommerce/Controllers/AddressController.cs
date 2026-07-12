@@ -24,11 +24,11 @@ namespace ECommerce.Controllers
         [Authorize]
         public async Task<ActionResult<IEnumerable<object>>> GetMyAddresses()
         {
-            var auth0UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-            if (string.IsNullOrEmpty(auth0UserId))
+            var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+            if (string.IsNullOrEmpty(supabaseUserId))
                 return Unauthorized();
 
-            var currentUser = await _userService.GetUserByAuth0IdAsync(auth0UserId);
+            var currentUser = await _userService.GetUserBySupabaseIdAsync(supabaseUserId);
             if (currentUser == null)
                 return NotFound("User profile not found.");
 
@@ -47,12 +47,12 @@ namespace ECommerce.Controllers
             var currentUserRole = User.FindFirstValue(ClaimTypes.Role);
             if (currentUserRole == nameof(UserRole.Customer))
             {
-                var auth0UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-                if (auth0UserId == null)
+                var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+                if (supabaseUserId == null)
                 {
                     return BadRequest();
                 }
-                var currentUser = await _userService.GetUserByAuth0IdAsync(auth0UserId);
+                var currentUser = await _userService.GetUserBySupabaseIdAsync(supabaseUserId);
                 if (currentUser != null)
                     userId = currentUser.UserId;
             }

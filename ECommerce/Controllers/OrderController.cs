@@ -24,8 +24,8 @@ namespace ECommerce.Controllers
         [Authorize]
         public async Task<IActionResult> GetAllOrders()
         {
-            var auth0UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-            var currentUser = auth0UserId != null ? await _userService.GetUserByAuth0IdAsync(auth0UserId) : null;
+            var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+            var currentUser = supabaseUserId != null ? await _userService.GetUserBySupabaseIdAsync(supabaseUserId) : null;
 
             int? userId = currentUser?.UserId;
             var role = User.FindFirstValue(ClaimTypes.Role);
@@ -51,8 +51,8 @@ namespace ECommerce.Controllers
             if (request == null)
                 return BadRequest("Order data is required.");
 
-            var auth0UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-            var currentUser = auth0UserId != null ? await _userService.GetUserByAuth0IdAsync(auth0UserId) : null;
+            var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+            var currentUser = supabaseUserId != null ? await _userService.GetUserBySupabaseIdAsync(supabaseUserId) : null;
             if (currentUser == null)
                 return Unauthorized("User not found.");
 

@@ -20,7 +20,7 @@ namespace ECommerce.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<User>()
-                .HasIndex(u => u.Auth0Id)
+                .HasIndex(u => u.SupabaseId)
                 .IsUnique();
 
             modelBuilder.Entity<Category>(entity =>

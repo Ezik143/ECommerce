@@ -28,8 +28,8 @@ namespace ECommerce.Controllers
             if (currentUserRole != nameof(UserRole.Seller))
                 return BadRequest();
 
-            var auth0UserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-            var currentUser = await _userService.GetUserByAuth0IdAsync(auth0UserId);
+            var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+            var currentUser = await _userService.GetUserBySupabaseIdAsync(supabaseUserId);
             if (currentUser == null)
                 return BadRequest();
 

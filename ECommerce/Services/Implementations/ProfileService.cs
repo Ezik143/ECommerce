@@ -19,7 +19,7 @@ public class ProfileService : IProfileService
     public async Task<object> GetCurrentUserAsync(string supabaseUserId, string email, string name)
     {
         var user = await _context.User
-            .FirstOrDefaultAsync(u => u.Auth0Id == supabaseUserId);
+            .FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId);
 
         return new
         {
@@ -41,14 +41,14 @@ public class ProfileService : IProfileService
 
     public async Task<object> EnsureUserExistsAsync(string supabaseUserId, string email, string name)
     {
-        var existingUser = await _context.User.FirstOrDefaultAsync(u => u.Auth0Id == supabaseUserId);
+        var existingUser = await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId);
 
         if (existingUser != null)
             return new { user = existingUser, isNew = false };
 
         var newUser = new User
         {
-            Auth0Id = supabaseUserId,
+            SupabaseId = supabaseUserId,
             Email = email,
             FullName = name,
             Role = UserRole.Customer,
@@ -63,7 +63,7 @@ public class ProfileService : IProfileService
         }
         catch (DbUpdateException ex) when (ex.InnerException is PostgresException pgEx && pgEx.SqlState == "23505")
         {
-            var existing = await _context.User.FirstOrDefaultAsync(u => u.Auth0Id == supabaseUserId);
+            var existing = await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId);
             if (existing != null)
                 return new { user = existing, isNew = false };
             throw;
@@ -74,7 +74,7 @@ public class ProfileService : IProfileService
 
     public async Task<object> UpdateProfileDetailsAsync(string supabaseUserId, CompleteProfileRequest request)
     {
-        var user = await _context.User.FirstOrDefaultAsync(u => u.Auth0Id == supabaseUserId)
+        var user = await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId)
             ?? throw new InvalidOperationException("User not found");
 
         user.FirstName = request.FirstName;
@@ -110,7 +110,7 @@ public class ProfileService : IProfileService
 
     public async Task<object> SetUserRoleAsync(string supabaseUserId, string role)
     {
-        var user = await _context.User.FirstOrDefaultAsync(u => u.Auth0Id == supabaseUserId)
+        var user = await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId)
             ?? throw new InvalidOperationException("User not found");
 
         if (user.HasChosenRole)
