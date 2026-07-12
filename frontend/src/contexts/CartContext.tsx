@@ -2,7 +2,8 @@ import { createContext, useContext, useState, useCallback, useEffect, useRef, us
 import { cartApi } from '../services/cartApi';
 import { productApi } from '../services/productApi';
 import { useToast } from '../components/ui/Toast';
-import { useAuth } from '../hooks/useAuth0';
+import { useAuth } from '../hooks/useSupabaseAuth';
+import { setAccessToken } from '../services/api';
 import type { CartResponse } from '../types/api';
 
 interface CartContextValue {
@@ -37,7 +38,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     try {
       setLoading(true);
       setError(null);
-      await getTokenRef.current();
+      const token = await getTokenRef.current();
+      if (token) {
+        setAccessToken(token);
+      }
       const data = await cartApi.getMyCart();
       setCart(data);
     } catch (err) {
@@ -60,7 +64,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     }
 
     try {
-      await getTokenRef.current();
+      const token = await getTokenRef.current();
+      if (token) {
+        setAccessToken(token);
+      }
       const product = await productApi.getById(productId);
       if (product.stockQuantity < quantity) {
         showError('Not enough stock available');
@@ -86,7 +93,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const removeItem = useCallback(async (cartItemId: number) => {
     try {
-      await getTokenRef.current();
+      const token = await getTokenRef.current();
+      if (token) {
+        setAccessToken(token);
+      }
       setLoading(true);
       await cartApi.deleteCartItem(cartItemId);
       success('Item removed');
@@ -106,7 +116,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     }
 
     try {
-      await getTokenRef.current();
+      const token = await getTokenRef.current();
+      if (token) {
+        setAccessToken(token);
+      }
       setLoading(true);
       await cartApi.updateCartItem(cartItemId, { quantity });
       success('Cart updated');
@@ -122,7 +135,10 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const clearCart = useCallback(async () => {
     if (!cart) return;
     try {
-      await getTokenRef.current();
+      const token = await getTokenRef.current();
+      if (token) {
+        setAccessToken(token);
+      }
       setLoading(true);
       await cartApi.deleteCart(cart.cartId);
       setCart(null);

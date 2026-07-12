@@ -7,36 +7,40 @@ using ECommerce.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
-using System.Text;
-using ECommerce.Services;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
-var jwtSettings = builder.Configuration.GetSection("JwtSettings");
-var secretKey = jwtSettings["SecretKey"] is { Length: > 0 } sk ? Encoding.UTF8.GetBytes(sk) : Array.Empty<byte>();
-
-//Registering AutoMapper and scanning the assembly for profiles
+// Registering AutoMapper and scanning the assembly for profiles
 builder.Services.AddAutoMapper(cfg =>
 {
     cfg.AddMaps(typeof(Program).Assembly);
 });
 
-
-//Registering the DbContext with PostgreSQL provider
+// Registering the DbContext with PostgreSQL provider (Supabase)
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
 
-// Auth0 JWT Authentication only
+// Supabase JWT Authentication
+var supabaseProjectUrl = builder.Configuration["Supabase:ProjectUrl"] ?? "";
+var issuer = $"{supabaseProjectUrl}/auth/v1";
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
-        options.Authority = $"https://{builder.Configuration["Auth0:Domain"]}/";
-        options.Audience = builder.Configuration["Auth0:Audience"];
+        options.Authority = issuer;
+        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = issuer,
+            ValidateAudience = true,
+            ValidAudience = "authenticated",
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true
+        };
+        options.MapInboundClaims = false;
     });
 
 builder.Services.AddAuthorization(options =>
@@ -121,7 +125,7 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "ECommerce API",
         Version = "v1",
-        Description = "ASP.NET Core Web API for ECommerce System with Auth0 Authentication"
+        Description = "ASP.NET Core Web API for ECommerce System with Supabase Authentication"
     });
 
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -131,7 +135,7 @@ builder.Services.AddSwaggerGen(options =>
         Scheme = "Bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "Enter your Auth0 JWT access token"
+        Description = "Enter your Supabase JWT access token"
     });
 
     options.AddSecurityRequirement(new OpenApiSecurityRequirement

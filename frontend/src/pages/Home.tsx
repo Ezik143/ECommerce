@@ -1,6 +1,6 @@
 import { useState, useCallback, lazy, Suspense } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { useAuth } from '../hooks/useAuth0'
+import { useAuth } from '../hooks/useSupabaseAuth'
 import { Preloader } from '../components/landing/Preloader'
 import { HeroSection } from '../components/landing/HeroSection'
 import { ScrollRevealSection } from '../components/landing/ScrollRevealSection'
@@ -22,16 +22,16 @@ const CustomCursor = lazy(() =>
 
 const Home = () => {
   const [preloaderDone, setPreloaderDone] = useState(false)
-  const { isAuthenticated, isLoading, loginWithRedirect } = useAuth()
+  const { isAuthenticated, isLoading } = useAuth()
   const navigate = useNavigate()
 
   const handleCta = useCallback(() => {
     if (isAuthenticated) {
       navigate('/dashboard')
     } else {
-      loginWithRedirect()
+      navigate('/login')
     }
-  }, [isAuthenticated, navigate, loginWithRedirect])
+  }, [isAuthenticated, navigate])
 
   const handleExplore = useCallback(() => {
     navigate('/products')

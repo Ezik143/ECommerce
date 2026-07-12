@@ -1,20 +1,19 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import path from 'path'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
 
 export default defineConfig({
   plugins: [
     react(),
     {
-      name: 'auth-config',
+      name: 'supabase-config',
       configureServer(server) {
-        server.middlewares.use('/api/auth-config', (_req, res) => {
-          const { VITE_AUTH0_DOMAIN, VITE_AUTH0_CLIENT_ID, VITE_AUTH0_AUDIENCE } = process.env;
+        server.middlewares.use('/api/auth-config', (_req: any, res: any) => {
+          const { VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY } = process.env;
           res.setHeader('Content-Type', 'application/json');
           res.end(JSON.stringify({
-            domain: VITE_AUTH0_DOMAIN,
-            clientId: VITE_AUTH0_CLIENT_ID,
-            audience: VITE_AUTH0_AUDIENCE,
+            supabaseUrl: VITE_SUPABASE_URL,
+            supabaseAnonKey: VITE_SUPABASE_ANON_KEY,
           }));
         });
       },
@@ -34,4 +33,4 @@ export default defineConfig({
       },
     },
   },
-})
+});

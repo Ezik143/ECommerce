@@ -1,6 +1,7 @@
 import { createContext, useState, useEffect, useCallback, useRef, useMemo, type ReactNode } from 'react';
-import { useAuth } from '../hooks/useAuth0';
+import { useAuth } from '../hooks/useSupabaseAuth';
 import { profileApi } from '../services/profileApi';
+import { setAccessToken } from '../services/api';
 import type { ProfileResponse } from '../types/user';
 
 interface UserProfileContextValue {
@@ -36,7 +37,10 @@ export const UserProfileProvider = ({ children }: { children: ReactNode }) => {
     try {
       setLoading(true);
       setError(null);
-      await getTokenRef.current();
+      const token = await getTokenRef.current();
+      if (token) {
+        setAccessToken(token);
+      }
       await profileApi.ensureUser();
       const data = await profileApi.getMe();
       setProfile(data);

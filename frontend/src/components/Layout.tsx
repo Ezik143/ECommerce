@@ -3,7 +3,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Bars3Icon, XMarkIcon, ShoppingCartIcon, ChevronDownIcon } from '@heroicons/react/20/solid';
 import { Menu, Transition } from '@headlessui/react';
 import { Fragment } from 'react';
-import { useAuth } from '../hooks/useAuth0';
+import { useAuth } from '../hooks/useSupabaseAuth';
 import { useUserProfile } from '../hooks/useUserProfile';
 import { useCart } from '../hooks/useCart';
 import { ThemeToggle } from './ui/ThemeToggle';
@@ -36,7 +36,7 @@ const Layout = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const isPublicRoute = location.pathname === '/' || location.pathname === '/callback';
+  const isPublicRoute = location.pathname === '/' || location.pathname === '/callback' || location.pathname === '/login' || location.pathname === '/register';
 
   const isCustomer = profile?.role === 'Customer';
   const isSeller = profile?.role === 'Seller';

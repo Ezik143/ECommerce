@@ -6,6 +6,8 @@ import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import { ToastProvider } from './components/ui/Toast';
 import Home from './pages/Home';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
 import Dashboard from './pages/Dashboard';
 import { ProductsPage } from './pages/ProductsPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
@@ -27,6 +29,12 @@ const App = () => {
           <CartProvider>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Layout />}>
+              <Route index element={<LoginPage />} />
+            </Route>
+            <Route path="/register" element={<Layout />}>
+              <Route index element={<RegisterPage />} />
+            </Route>
             <Route element={<Layout />}>
               <Route element={<ProtectedRoute />}>
                 <Route path="/dashboard" element={<Dashboard />} />

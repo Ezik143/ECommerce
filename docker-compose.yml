@@ -1,35 +1,19 @@
 version: '3.8'
 
 services:
-  db:
-    image: postgres:15-alpine
-    container_name: ecommerce_db
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: ecommerce
-    ports:
-      - "5432:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    networks:
-      - ecommerce_network
-
   backend:
     build:
       context: .
       dockerfile: Dockerfile.backend
     container_name: ecommerce_backend
     environment:
-      # Override the connection string to point to the 'db' service
-      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=ecommerce;Username=postgres;Password=postgres
+      - ConnectionStrings__DefaultConnection=Host=aws-0-ap-northeast-1.pooler.supabase.com;Port=5432;Database=postgres;Username=postgres.hqldglfpivugxjpxdpzn;Password=p0dixbd8lZboCYAt;SSL Mode=Require;Trust Server Certificate=true
       - ASPNETCORE_ENVIRONMENT=Development
-      - Auth0__Domain=dev-oax2ddwpwgmjfrlu.jp.auth0.com
-      - Auth0__Audience=https://ecommerce-api
+      - Supabase__ProjectUrl=https://hqldglfpivugxjpxdpzn.supabase.co
+      - Supabase__AnonKey=sb_publishable_h_rBmZ9VTnbIswos8U5OBA_oG0BNwHE
+      - Supabase__ServiceRoleKey=sb_publishable_h_rBmZ9VTnbIswos8U5OBA_oG0BNwHE
     ports:
       - "8080:8080"
-    depends_on:
-      - db
     networks:
       - ecommerce_network
 
@@ -37,6 +21,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.frontend
+      args:
+        VITE_SUPABASE_URL: https://hqldglfpivugxjpxdpzn.supabase.co
+        VITE_SUPABASE_ANON_KEY: sb_publishable_h_rBmZ9VTnbIswos8U5OBA_oG0BNwHE
+        VITE_API_BASE_URL: http://localhost:8080
     container_name: ecommerce_frontend
     ports:
       - "80:80"
@@ -44,9 +32,6 @@ services:
       - backend
     networks:
       - ecommerce_network
-
-volumes:
-  postgres_data:
 
 networks:
   ecommerce_network:

@@ -1,7 +1,7 @@
-import { useAuth } from '../hooks/useAuth0';
+import { useAuth } from '../hooks/useSupabaseAuth';
 
 const LoginButton = () => {
-  const { isAuthenticated, loginWithRedirect, logout } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
 
   if (isAuthenticated) {
     return (
@@ -17,7 +17,7 @@ const LoginButton = () => {
 
   return (
     <button type="button"
-      onClick={() => loginWithRedirect()}
+      onClick={() => window.location.href = '/login'}
       className="btn btn-primary btn-sm"
     >
       Login / Sign Up

@@ -54,6 +54,7 @@ void main() {
 function ShaderPlane() {
   const meshRef = useRef<THREE.Mesh>(null!)
   const { pointer } = useThree()
+  const isMountedRef = useRef(true)
 
   const uniforms = useMemo(
     () => ({
@@ -67,7 +68,10 @@ function ShaderPlane() {
   const animationFrame = useRef<number>(0)
 
   useEffect(() => {
+    isMountedRef.current = true
     const animate = () => {
+      if (!isMountedRef.current) return
+      
       const now = performance.now()
       const delta = now - animationTime.current
       
@@ -85,6 +89,7 @@ function ShaderPlane() {
     animationFrame.current = requestAnimationFrame(animate)
     
     return () => {
+      isMountedRef.current = false
       cancelAnimationFrame(animationFrame.current)
     }
   }, [pointer.x, pointer.y])
@@ -107,7 +112,7 @@ export function OrganicShaderCanvas() {
   return (
     <Canvas
       className="fixed inset-0"
-      gl={{ antialias: false, alpha: true }}
+      gl={{ antialias: false, alpha: true, failIfMajorPerformanceCaveat: false }}
       camera={{ position: [0, 0, 1] }}
       style={{ pointerEvents: 'none', zIndex: -1 }}
     >

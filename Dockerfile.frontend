@@ -2,11 +2,21 @@
 FROM node:18-alpine AS build
 WORKDIR /app
 
+# Build arguments for Supabase configuration
+ARG VITE_SUPABASE_URL
+ARG VITE_SUPABASE_ANON_KEY
+ARG VITE_API_BASE_URL
+
+# Set environment variables for build
+ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
+ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+
 # Copy package.json and install dependencies
 COPY frontend/package.json frontend/package-lock.json* ./
 RUN npm install
 
-# Copy the rest of the frontend files, including .env
+# Copy the rest of the frontend files
 COPY frontend/ .
 
 # Build the app (Vite will inject .env variables here)

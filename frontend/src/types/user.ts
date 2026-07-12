@@ -1,7 +1,7 @@
 export type UserRole = 'Customer' | 'Seller' | 'OrderManager' | 'CustomerSupport' | 'Admin';
 
 export interface ProfileResponse {
-  auth0UserId: string;
+  supabaseUserId: string;
   email: string;
   name: string;
   localUserId: number | null;

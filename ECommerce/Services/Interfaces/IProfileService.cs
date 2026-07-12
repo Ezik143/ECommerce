@@ -4,8 +4,8 @@ namespace ECommerce.Services;
 
 public interface IProfileService
 {
-    Task<object> GetCurrentUserAsync(string auth0UserId, string email, string name);
-    Task<object> EnsureUserExistsAsync(string auth0UserId, string email, string name);
-    Task<object> UpdateProfileDetailsAsync(string auth0UserId, CompleteProfileRequest request);
-    Task<object> SetUserRoleAsync(string auth0UserId, string role);
+    Task<object> GetCurrentUserAsync(string supabaseUserId, string email, string name);
+    Task<object> EnsureUserExistsAsync(string supabaseUserId, string email, string name);
+    Task<object> UpdateProfileDetailsAsync(string supabaseUserId, CompleteProfileRequest request);
+    Task<object> SetUserRoleAsync(string supabaseUserId, string role);
 }

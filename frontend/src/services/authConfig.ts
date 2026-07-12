@@ -1,7 +1,6 @@
 interface AuthConfig {
-  domain: string;
-  clientId: string;
-  audience: string;
+  supabaseUrl: string;
+  supabaseAnonKey: string;
 }
 
 let cached: AuthConfig | null = null;
@@ -17,9 +16,8 @@ export async function getAuthConfig(): Promise<AuthConfig> {
     config = await res.json();
   } else {
     config = {
-      domain: import.meta.env.VITE_AUTH0_DOMAIN,
-      clientId: import.meta.env.VITE_AUTH0_CLIENT_ID,
-      audience: import.meta.env.VITE_AUTH0_AUDIENCE,
+      supabaseUrl: import.meta.env.VITE_SUPABASE_URL,
+      supabaseAnonKey: import.meta.env.VITE_SUPABASE_ANON_KEY,
     };
   }
 

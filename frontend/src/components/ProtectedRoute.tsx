@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from '../hooks/useAuth0';
+import { useAuth } from '../hooks/useSupabaseAuth';
 import { useUserProfile } from '../hooks/useUserProfile';
 import RoleSelection from './RoleSelection';
 import RegistrationForm from './RegistrationForm';

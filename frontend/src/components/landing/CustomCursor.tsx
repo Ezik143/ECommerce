@@ -6,16 +6,16 @@ export function CustomCursor() {
   const [isHovering, setIsHovering] = useState(false)
   const cursorX = useMotionValue(-100)
   const cursorY = useMotionValue(-100)
+  const isMountedRef = useRef(true)
 
   const springX = useSpring(cursorX, { stiffness: 500, damping: 28 })
   const springY = useSpring(cursorY, { stiffness: 500, damping: 28 })
-
-  const hoverablesRef = useRef<HTMLElement[]>([])
 
   useEffect(() => {
     const isTouchDevice = window.matchMedia('(hover: none)').matches
     if (isTouchDevice) return
 
+    isMountedRef.current = true
     setIsVisible(true)
     cursorX.set(window.innerWidth / 2)
     cursorY.set(window.innerHeight / 2)
@@ -25,30 +25,45 @@ export function CustomCursor() {
       cursorY.set(e.clientY)
     }
 
-    const handleHoverStart = () => setIsHovering(true)
-    const handleHoverEnd = () => setIsHovering(false)
+    const handleHoverStart = () => {
+      if (isMountedRef.current) {
+        setIsHovering(true)
+      }
+    }
+    const handleHoverEnd = () => {
+      if (isMountedRef.current) {
+        setIsHovering(false)
+      }
+    }
 
-    const observer = new MutationObserver(() => {
-      hoverablesRef.current.forEach((el) => {
-        el.removeEventListener('mouseenter', handleHoverStart)
-        el.removeEventListener('mouseleave', handleHoverEnd)
-      })
+    const setupHoverables = () => {
       const elements = Array.from(
         document.querySelectorAll<HTMLElement>('a, button, [data-cursor-hover]')
       )
-      hoverablesRef.current = elements
       elements.forEach((el) => {
         el.addEventListener('mouseenter', handleHoverStart)
         el.addEventListener('mouseleave', handleHoverEnd)
       })
+      return elements
+    }
+
+    let hoverables: HTMLElement[] = []
+    const observer = new MutationObserver(() => {
+      hoverables.forEach((el) => {
+        el.removeEventListener('mouseenter', handleHoverStart)
+        el.removeEventListener('mouseleave', handleHoverEnd)
+      })
+      hoverables = setupHoverables()
     })
 
     window.addEventListener('mousemove', move, { passive: true })
+    hoverables = setupHoverables()
     observer.observe(document.body, { childList: true, subtree: true })
 
     return () => {
+      isMountedRef.current = false
       window.removeEventListener('mousemove', move)
-      hoverablesRef.current.forEach((el) => {
+      hoverables.forEach((el) => {
         el.removeEventListener('mouseenter', handleHoverStart)
         el.removeEventListener('mouseleave', handleHoverEnd)
       })
