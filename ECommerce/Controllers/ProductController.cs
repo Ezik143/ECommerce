@@ -3,10 +3,8 @@ using ECommerce.Data;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Dto.Response;
 using ECommerce.Model.Entity;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
 
 namespace ECommerce.Controllers
 {
@@ -26,7 +24,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpGet]
-        [Authorize]
         public async Task<IActionResult> GetAllProducts([FromQuery] int? categoryId)
         {
             try
@@ -53,7 +50,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpGet("{id}")]
-        [Authorize]
         public async Task<IActionResult> GetProduct(int id)
         {
             try
@@ -78,7 +74,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpPost]
-        [Authorize(Policy = "SellerOnly")]
         public async Task<IActionResult> CreateProduct(CreateProductRequest request)
         {
             try
@@ -86,15 +81,8 @@ namespace ECommerce.Controllers
                 if (request == null)
                     return BadRequest(new { message = "Product data is required." });
 
-                var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-                var currentUser = supabaseUserId != null
-                    ? await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId)
-                    : null;
-                if (currentUser == null)
-                    return Unauthorized(new { message = "Seller account not found." });
-
                 var entity = _mapper.Map<Product>(request);
-                entity.SellerId = currentUser.UserId;
+                entity.SellerId = request.SellerId;
 
                 await _context.Products.AddAsync(entity);
                 await _context.SaveChangesAsync();
@@ -112,7 +100,6 @@ namespace ECommerce.Controllers
 
 
         [HttpPut("{id}")]
-        [Authorize(Policy = "ProductOwner")]
         public async Task<IActionResult> UpdateProduct(int id, UpdateProductRequest request)
         {
             try
@@ -143,7 +130,6 @@ namespace ECommerce.Controllers
 
 
         [HttpDelete("{id}")]
-        [Authorize(Policy = "SellerOrAdmin")]
         public async Task<IActionResult> DeleteProduct(int id)
         {
             try

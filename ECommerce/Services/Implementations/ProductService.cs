@@ -88,9 +88,4 @@ public class ProductService : IProductService
         return await _context.Products.AnyAsync(p => p.ProductId == id);
     }
 
-    public async Task<bool> IsProductOwnerAsync(int productId, int userId)
-    {
-        var product = await _context.Products.FirstOrDefaultAsync(p => p.ProductId == productId);
-        return product?.SellerId == userId;
-    }
 }

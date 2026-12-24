@@ -2,8 +2,6 @@ using ECommerce.Data;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Entity;
 using ECommerce.Model.Enum;
-using Microsoft.EntityFrameworkCore;
-using Npgsql;
 
 namespace ECommerce.Services;
 
@@ -16,65 +14,14 @@ public class ProfileService : IProfileService
         _context = context;
     }
 
-    public async Task<object> GetCurrentUserAsync(string supabaseUserId, string email, string name)
+    public async Task<User?> GetProfileAsync(int userId)
     {
-        var user = await _context.User
-            .FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId);
-
-        return new
-        {
-            supabaseUserId = supabaseUserId,
-            Email = email,
-            Name = name,
-            LocalUserId = user?.UserId,
-            LocalFullName = user?.FullName,
-            FirstName = user?.FirstName,
-            MiddleName = user?.MiddleName,
-            LastName = user?.LastName,
-            PhoneNumber = user?.PhoneNumber,
-            Role = user?.Role.ToString() ?? "Customer",
-            HasChosenRole = user?.HasChosenRole ?? false,
-            HasCompletedProfile = user?.HasCompletedProfile ?? false,
-            Message = "Successfully authenticated via Supabase!"
-        };
+        return await _context.User.FindAsync(userId);
     }
 
-    public async Task<object> EnsureUserExistsAsync(string supabaseUserId, string email, string name)
+    public async Task<object> UpdateProfileDetailsAsync(int userId, CompleteProfileRequest request)
     {
-        var existingUser = await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId);
-
-        if (existingUser != null)
-            return new { user = existingUser, isNew = false };
-
-        var newUser = new User
-        {
-            SupabaseId = supabaseUserId,
-            Email = email,
-            FullName = name,
-            Role = UserRole.Customer,
-            HasChosenRole = false,
-            CreatedAt = DateTime.UtcNow
-        };
-
-        _context.Add(newUser);
-        try
-        {
-            await _context.SaveChangesAsync();
-        }
-        catch (DbUpdateException ex) when (ex.InnerException is PostgresException pgEx && pgEx.SqlState == "23505")
-        {
-            var existing = await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId);
-            if (existing != null)
-                return new { user = existing, isNew = false };
-            throw;
-        }
-
-        return new { user = newUser, isNew = true };
-    }
-
-    public async Task<object> UpdateProfileDetailsAsync(string supabaseUserId, CompleteProfileRequest request)
-    {
-        var user = await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId)
+        var user = await _context.User.FindAsync(userId)
             ?? throw new InvalidOperationException("User not found");
 
         user.FirstName = request.FirstName;
@@ -108,9 +55,9 @@ public class ProfileService : IProfileService
         return new { message = "Profile completed successfully", user.HasCompletedProfile };
     }
 
-    public async Task<object> SetUserRoleAsync(string supabaseUserId, string role)
+    public async Task<object> SetUserRoleAsync(int userId, string role)
     {
-        var user = await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId)
+        var user = await _context.User.FindAsync(userId)
             ?? throw new InvalidOperationException("User not found");
 
         if (user.HasChosenRole)

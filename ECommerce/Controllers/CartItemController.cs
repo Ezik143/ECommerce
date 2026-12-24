@@ -1,13 +1,11 @@
 using ECommerce.Model.Dto.Request;
 using ECommerce.Services;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ECommerce.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class CartItemController : ControllerBase
     {
         private readonly ICartItemService _cartItemService;

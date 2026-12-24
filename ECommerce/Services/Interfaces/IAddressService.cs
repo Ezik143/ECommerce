@@ -5,7 +5,7 @@ namespace ECommerce.Services;
 
 public interface IAddressService
 {
-    Task<IEnumerable<AddressResponse>> GetMyAddressesAsync(int userId);
+    Task<IEnumerable<AddressResponse>> GetAddressesByUserIdAsync(int userId);
     Task<AddressResponse> CreateAddressAsync(CreateAddressRequest request, int? userId);
     Task<AddressResponse?> UpdateAddressAsync(int id, UpdateAddressRequest request);
     Task<bool> DeleteAddressAsync(int id);

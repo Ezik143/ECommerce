@@ -17,7 +17,7 @@ public class CartService : ICartService
         _mapper = mapper;
     }
 
-    public async Task<CartResponse?> GetMyCartAsync(int userId)
+    public async Task<CartResponse?> GetCartByUserIdAsync(int userId)
     {
         var cart = await _context.Cart
             .FirstOrDefaultAsync(c => c.UserId == userId);
@@ -52,13 +52,10 @@ public class CartService : ICartService
         };
     }
 
-    public async Task<bool> DeleteCartAsync(int cartId, int userId)
+    public async Task<bool> DeleteCartAsync(int cartId)
     {
         var cart = await _context.Cart.FindAsync(cartId);
         if (cart == null)
-            return false;
-
-        if (cart.UserId != userId)
             return false;
 
         var items = await _context.CartItem.Where(ci => ci.CartId == cartId).ToListAsync();

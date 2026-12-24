@@ -1,6 +1,5 @@
 using ECommerce.Model.Dto.Request;
 using ECommerce.Services;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ECommerce.Controllers
@@ -40,7 +39,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpPost]
-        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> AddCategory(CreateCategoryRequest request)
         {
             if (request == null)
@@ -51,7 +49,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpPut("{id}")]
-        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> UpdateCategory(int id, UpdateCategoryRequest request)
         {
             if (request == null)
@@ -64,7 +61,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> DeleteCategory(int id)
         {
             var deleted = await _categoryService.DeleteCategoryAsync(id);

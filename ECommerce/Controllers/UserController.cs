@@ -1,13 +1,11 @@
 using ECommerce.Model.Dto.Request;
 using ECommerce.Services;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ECommerce.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Policy = "AdminOnly")]
     public class UserController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -18,7 +16,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpGet]
-        [Authorize(Policy = "AdminOrCustomerSupport")]
         public async Task<IActionResult> GetAllUsers()
         {
             var result = await _userService.GetAllUsersAsync();
@@ -26,7 +23,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpGet("{id}")]
-        [Authorize(Policy = "AdminOrCustomerSupport")]
         public async Task<IActionResult> GetUser(int id)
         {
             var result = await _userService.GetUserByIdAsync(id);
@@ -36,7 +32,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpPost]
-        [Authorize(Policy = "AdminOrCustomerSupport")]
         public async Task<IActionResult> CreateUser(CreateUserRequest request)
         {
             if (request == null)
@@ -47,7 +42,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpPut("{id}")]
-        [Authorize(Policy = "AdminOrCustomerSupport")]
         public async Task<IActionResult> UpdateUser(int id, UpdateUserRequest request)
         {
             if (request == null)
@@ -60,7 +54,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> DeleteUser(int id)
         {
             var deleted = await _userService.DeleteUserAsync(id);

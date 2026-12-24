@@ -1,53 +1,33 @@
 ﻿using ECommerce.Services;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace ECommerce.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class CartController : ControllerBase
     {
         private readonly ICartService _cartService;
-        private readonly IUserService _userService;
 
-        public CartController(ICartService cartService, IUserService userService)
+        public CartController(ICartService cartService)
         {
             _cartService = cartService;
-            _userService = userService;
         }
 
-        [HttpGet("mine")]
-        public async Task<IActionResult> GetMyCart()
+        [HttpGet("user/{userId:int}")]
+        public async Task<IActionResult> GetCartByUserId(int userId)
         {
-            var userId = await GetCurrentUserId();
-            if (userId == null)
-                return Unauthorized(new { message = "User not found" });
-
-            var result = await _cartService.GetMyCartAsync(userId.Value);
+            var result = await _cartService.GetCartByUserIdAsync(userId);
             return Ok(result);
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCart(int id)
         {
-            var userId = await GetCurrentUserId();
-            if (userId == null)
-                return Unauthorized(new { message = "User not found" });
-
-            var deleted = await _cartService.DeleteCartAsync(id, userId.Value);
+            var deleted = await _cartService.DeleteCartAsync(id);
             if (!deleted)
                 return NotFound();
             return NoContent();
-        }
-
-        private async Task<int?> GetCurrentUserId()
-        {
-            var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-            if (supabaseUserId == null) return null;
-            return await _userService.GetUserIdBySupabaseIdAsync(supabaseUserId);
         }
     }
 }

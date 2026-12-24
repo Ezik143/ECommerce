@@ -18,21 +18,11 @@ public class OrderItemService : IOrderItemService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<OrderItemResponse>> GetAllOrderItemsAsync(int? sellerUserId = null)
+    public async Task<IEnumerable<OrderItemResponse>> GetAllOrderItemsAsync()
     {
-        IQueryable<OrderItem> query = _context.OrderItems.Include(oi => oi.Product);
-
-        if (sellerUserId.HasValue)
-        {
-            var sellerProductIds = await _context.Products
-                .Where(p => p.SellerId == sellerUserId.Value)
-                .Select(p => p.ProductId)
-                .ToListAsync();
-
-            query = query.Where(oi => sellerProductIds.Contains(oi.ProductId));
-        }
-
-        var items = await query.ToListAsync();
+        var items = await _context.OrderItems
+            .Include(oi => oi.Product)
+            .ToListAsync();
         return _mapper.Map<List<OrderItemResponse>>(items);
     }
 

@@ -5,7 +5,7 @@ namespace ECommerce.Services;
 
 public interface IOrderService
 {
-    Task<IEnumerable<OrderResponse>> GetAllOrdersAsync(int? userId = null, string? role = null);
+    Task<IEnumerable<OrderResponse>> GetAllOrdersAsync();
     Task<OrderResponse?> GetOrderByIdAsync(int id);
     Task<OrderResponse> CreateOrderAsync(CreateOrderRequest request, int userId);
     Task<OrderResponse?> UpdateOrderStatusAsync(int id, string? status);

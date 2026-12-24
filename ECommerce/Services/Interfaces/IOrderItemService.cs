@@ -5,7 +5,7 @@ namespace ECommerce.Services;
 
 public interface IOrderItemService
 {
-    Task<IEnumerable<OrderItemResponse>> GetAllOrderItemsAsync(int? sellerUserId = null);
+    Task<IEnumerable<OrderItemResponse>> GetAllOrderItemsAsync();
     Task<OrderItemResponse?> GetOrderItemByIdAsync(int id);
     Task<IEnumerable<OrderItemResponse>> GetOrderItemsByOrderIdAsync(int orderId);
     Task<OrderItemResponse> CreateOrderItemAsync(CreateOrderItemRequest request);

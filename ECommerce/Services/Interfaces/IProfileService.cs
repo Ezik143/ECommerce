@@ -1,11 +1,11 @@
 using ECommerce.Model.Dto.Request;
+using ECommerce.Model.Entity;
 
 namespace ECommerce.Services;
 
 public interface IProfileService
 {
-    Task<object> GetCurrentUserAsync(string supabaseUserId, string email, string name);
-    Task<object> EnsureUserExistsAsync(string supabaseUserId, string email, string name);
-    Task<object> UpdateProfileDetailsAsync(string supabaseUserId, CompleteProfileRequest request);
-    Task<object> SetUserRoleAsync(string supabaseUserId, string role);
+    Task<User?> GetProfileAsync(int userId);
+    Task<object> UpdateProfileDetailsAsync(int userId, CompleteProfileRequest request);
+    Task<object> SetUserRoleAsync(int userId, string role);
 }

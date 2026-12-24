@@ -62,14 +62,4 @@ public class UserService : IUserService
         return true;
     }
 
-    public async Task<User?> GetUserBySupabaseIdAsync(string supabaseUserId)
-    {
-        return await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId);
-    }
-
-    public async Task<int?> GetUserIdBySupabaseIdAsync(string supabaseUserId)
-    {
-        var user = await _context.User.FirstOrDefaultAsync(u => u.SupabaseId == supabaseUserId);
-        return user?.UserId;
-    }
 }

@@ -1,0 +1,536 @@
+{
+  "assessmentRevision": "4f77eb7c-c67d-493d-a35d-90b57a04abc1",
+  "settings": {
+    "components": {
+      "code": true,
+      "binaries": false
+    },
+    "targetId": "net10.0",
+    "targetDisplayName": ".NETCoreApp,Version=v10.0"
+  },
+  "analysisStartTime": "2026-12-22T10:53:27.3864106Z",
+  "analysisEndTime": "2026-12-22T10:53:35.4984274Z",
+  "privacyModeHelpUrl": "https://go.microsoft.com/fwlink/?linkid=2270980",
+  "stats": {
+    "summary": {
+      "projects": 1,
+      "issues": 5,
+      "incidents": 16,
+      "effort": 16
+    },
+    "charts": {
+      "severity": {
+        "Mandatory": 2,
+        "Optional": 0,
+        "Potential": 14,
+        "Information": 0
+      },
+      "category": {
+        "NuGet": 5,
+        "Project": 1,
+        "Api": 10
+      }
+    }
+  },
+  "projects": [
+    {
+      "path": "ECommerce\\ECommerce.csproj",
+      "startingProject": true,
+      "issues": 5,
+      "storyPoints": 16,
+      "properties": {
+        "appName": "ECommerce",
+        "projectKind": "AspNetCore",
+        "frameworks": [
+          "net9.0"
+        ],
+        "languages": [
+          "C#"
+        ],
+        "tools": [
+          "MSBuild"
+        ],
+        "isSdkStyle": true,
+        "isTestProject": false,
+        "numberOfFiles": 110,
+        "numberOfCodeFiles": 108,
+        "linesTotal": 7772,
+        "linesOfCode": 7745,
+        "totalApiScanned": 12244,
+        "minLinesOfCodeToChange": 10,
+        "maxLinesOfCodeToChange": 10
+      },
+      "ruleInstances": [
+        {
+          "incidentId": "c1b04317-aab3-4316-9333-d994b044314e",
+          "ruleId": "NuGet.0002",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.Authentication.JwtBearer, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.JwtBearer, and replace with new package Microsoft.AspNetCore.Authentication.JwtBearer 10.0.16",
+              "protected": "Microsoft.AspNetCore.Authentication.JwtBearer, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.JwtBearer, and replace with new package Microsoft.AspNetCore.Authentication.JwtBearer 10.0.16"
+            },
+            "kind": "File",
+            "path": "ECommerce\\ECommerce.csproj",
+            "snippet": "Microsoft.AspNetCore.Authentication.JwtBearer, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.JwtBearer, and replace with new package Microsoft.AspNetCore.Authentication.JwtBearer 10.0.16",
+            "protectedSnippet": "Microsoft.AspNetCore.Authentication.JwtBearer, 9.0.0\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.Authentication.JwtBearer, and replace with new package Microsoft.AspNetCore.Authentication.JwtBearer 10.0.16",
+            "label": "Microsoft.AspNetCore.Authentication.JwtBearer 9.0.0",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageVersion": "9.0.0",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "4676fe96-78ae-4d93-a909-a059a20b389f",
+          "ruleId": "NuGet.0002",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.AspNetCore.OpenApi, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 10.0.16",
+              "protected": "Microsoft.AspNetCore.OpenApi, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 10.0.16"
+            },
+            "kind": "File",
+            "path": "ECommerce\\ECommerce.csproj",
+            "snippet": "Microsoft.AspNetCore.OpenApi, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 10.0.16",
+            "protectedSnippet": "Microsoft.AspNetCore.OpenApi, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.AspNetCore.OpenApi, and replace with new package Microsoft.AspNetCore.OpenApi 10.0.16",
+            "label": "Microsoft.AspNetCore.OpenApi 9.0.16",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.OpenApi",
+              "PackageVersion": "9.0.16",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "7033d481-5b1e-42dc-a2f0-8ab28b13ed41",
+          "ruleId": "NuGet.0002",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Design, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.16",
+              "protected": "Microsoft.EntityFrameworkCore.Design, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.16"
+            },
+            "kind": "File",
+            "path": "ECommerce\\ECommerce.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Design, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.16",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Design, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Design, and replace with new package Microsoft.EntityFrameworkCore.Design 10.0.16",
+            "label": "Microsoft.EntityFrameworkCore.Design 9.0.16",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Design",
+              "PackageVersion": "9.0.16",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "c05120d9-0107-4550-90cf-f906b31f28f1",
+          "ruleId": "NuGet.0002",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Microsoft.EntityFrameworkCore.Tools, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.16",
+              "protected": "Microsoft.EntityFrameworkCore.Tools, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.16"
+            },
+            "kind": "File",
+            "path": "ECommerce\\ECommerce.csproj",
+            "snippet": "Microsoft.EntityFrameworkCore.Tools, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.16",
+            "protectedSnippet": "Microsoft.EntityFrameworkCore.Tools, 9.0.16\n\nRecommendation:\n\nRemove Microsoft.EntityFrameworkCore.Tools, and replace with new package Microsoft.EntityFrameworkCore.Tools 10.0.16",
+            "label": "Microsoft.EntityFrameworkCore.Tools 9.0.16",
+            "properties": {
+              "PackageId": "Microsoft.EntityFrameworkCore.Tools",
+              "PackageVersion": "9.0.16",
+              "PackageNewVersion": "10.0.16",
+              "PackageReplacements": null
+            }
+          }
+        },
+        {
+          "incidentId": "8a77988b-f3c9-4840-94ac-7e703f7b6e9e",
+          "ruleId": "NuGet.0002",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Npgsql.EntityFrameworkCore.PostgreSQL, 9.0.4\n\nRecommendation:\n\nNpgsql.EntityFrameworkCore.PostgreSQL, 10.0.4\n\nMoves with Microsoft.EntityFrameworkCore 10.x.",
+              "protected": "Npgsql.EntityFrameworkCore.PostgreSQL, 9.0.4\n\nRecommendation:\n\nNpgsql.EntityFrameworkCore.PostgreSQL, 10.0.4\n\nMoves with Microsoft.EntityFrameworkCore 10.x."
+            },
+            "kind": "File",
+            "path": "ECommerce\\ECommerce.csproj",
+            "snippet": "Npgsql.EntityFrameworkCore.PostgreSQL, 9.0.4\n\nRecommendation:\n\nNpgsql.EntityFrameworkCore.PostgreSQL, 10.0.4\n\nMoves with Microsoft.EntityFrameworkCore 10.x.",
+            "protectedSnippet": "Npgsql.EntityFrameworkCore.PostgreSQL, 9.0.4\n\nRecommendation:\n\nNpgsql.EntityFrameworkCore.PostgreSQL, 10.0.4\n\nMoves with Microsoft.EntityFrameworkCore 10.x.",
+            "label": "Npgsql.EntityFrameworkCore.PostgreSQL 9.0.4",
+            "properties": {
+              "PackageId": "Npgsql.EntityFrameworkCore.PostgreSQL",
+              "PackageVersion": "9.0.4",
+              "PackageNewVersion": "10.0.4",
+              "PackageReplacements": null,
+              "PackageNote": "Moves with Microsoft.EntityFrameworkCore 10.x."
+            }
+          }
+        },
+        {
+          "incidentId": "1e1daf48-37ba-4951-9e91-0109c94d3136",
+          "ruleId": "Project.0002",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "Current target framework: net9.0\nRecommended target framework: net10.0",
+              "protected": "Current target framework: net9.0\nRecommended target framework: net10.0"
+            },
+            "kind": "File",
+            "path": "ECommerce\\ECommerce.csproj",
+            "snippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "protectedSnippet": "Current target framework: net9.0\nRecommended target framework: net10.0",
+            "properties": {
+              "CurrentTargetFramework": "net9.0",
+              "RecommendedTargetFramework": "net10.0"
+            }
+          }
+        },
+        {
+          "incidentId": "0388dfdc-0573-4228-82a3-c29eb7c98654",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "policy.SetIsOriginAllowed(origin =\u003E\r\n            new Uri(origin).Host == \u0022localhost\u0022)\r\n              .AllowAnyHeader()\r\n              .AllowAnyMethod()\r\n              .AllowCredentials();",
+              "protected": "T:System.Uri"
+            },
+            "kind": "File",
+            "path": "ECommerce\\Program.cs",
+            "snippet": "policy.SetIsOriginAllowed(origin =\u003E\r\n            new Uri(origin).Host == \u0022localhost\u0022)\r\n              .AllowAnyHeader()\r\n              .AllowAnyMethod()\r\n              .AllowCredentials();",
+            "protectedSnippet": "T:System.Uri",
+            "label": "T:System.Uri",
+            "properties": {
+              "CharCount": "9377"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 107,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "827bab8e-6c01-409a-b21d-1588daa8c650",
+          "ruleId": "Api.0003",
+          "description": "Breaking change: URI length limits removed ",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "policy.SetIsOriginAllowed(origin =\u003E\r\n            new Uri(origin).Host == \u0022localhost\u0022)\r\n              .AllowAnyHeader()\r\n              .AllowAnyMethod()\r\n              .AllowCredentials();",
+              "protected": "M:System.Uri.#ctor(System.String)"
+            },
+            "kind": "File",
+            "path": "ECommerce\\Program.cs",
+            "snippet": "policy.SetIsOriginAllowed(origin =\u003E\r\n            new Uri(origin).Host == \u0022localhost\u0022)\r\n              .AllowAnyHeader()\r\n              .AllowAnyMethod()\r\n              .AllowCredentials();",
+            "protectedSnippet": "M:System.Uri.#ctor(System.String)",
+            "label": "M:System.Uri.#ctor(System.String)",
+            "properties": {
+              "CharCount": "9377"
+            },
+            "links": [
+              {
+                "title": "API documentation",
+                "url": "https://github.com/dotnet/docs/blob/main/docs/core/compatibility/networking/10.0/uri-length-limits-removed.md",
+                "isCustom": false
+              }
+            ],
+            "line": 107,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "b2b3c1ed-61bd-415b-a565-dc3a797ec39f",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "options.MapInboundClaims = false;",
+              "protected": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.MapInboundClaims"
+            },
+            "kind": "File",
+            "path": "ECommerce\\Program.cs",
+            "snippet": "options.MapInboundClaims = false;",
+            "protectedSnippet": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.MapInboundClaims",
+            "label": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.MapInboundClaims",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "9377"
+            },
+            "line": 42,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "c008d88c-6eb2-4a23-b1d8-930f4c7d207c",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters\r\n        {\r\n            ValidateIssuer = true,\r\n            ValidIssuer = issuer,\r\n            ValidateAudience = true,\r\n            ValidAudience = \u0022authenticated\u0022,\r\n            ValidateLifetime = true,\r\n            ValidateIssuerSigningKey = true\r\n        };",
+              "protected": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.TokenValidationParameters"
+            },
+            "kind": "File",
+            "path": "ECommerce\\Program.cs",
+            "snippet": "options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters\r\n        {\r\n            ValidateIssuer = true,\r\n            ValidIssuer = issuer,\r\n            ValidateAudience = true,\r\n            ValidAudience = \u0022authenticated\u0022,\r\n            ValidateLifetime = true,\r\n            ValidateIssuerSigningKey = true\r\n        };",
+            "protectedSnippet": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.TokenValidationParameters",
+            "label": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.TokenValidationParameters",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "9377"
+            },
+            "line": 33,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "5cd5cc4e-0938-4549-9b8d-e9544e1cd6f7",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "options.Authority = issuer;",
+              "protected": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.Authority"
+            },
+            "kind": "File",
+            "path": "ECommerce\\Program.cs",
+            "snippet": "options.Authority = issuer;",
+            "protectedSnippet": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.Authority",
+            "label": "P:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions.Authority",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "9377"
+            },
+            "line": 32,
+            "column": 8
+          }
+        },
+        {
+          "incidentId": "fdaaa4c8-d618-4667-a502-8288ac007c94",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\r\n    .AddJwtBearer(options =\u003E\r\n    {\r\n        options.Authority = issuer;\r\n        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters\r\n        {\r\n            ValidateIssuer = true,\r\n            ValidIssuer = issuer,\r\n            ValidateAudience = true,\r\n            ValidAudience = \u0022authenticated\u0022,\r\n            ValidateLifetime = true,\r\n            ValidateIssuerSigningKey = true\r\n        };\r\n        options.MapInboundClaims = false;\r\n    });",
+              "protected": "T:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults"
+            },
+            "kind": "File",
+            "path": "ECommerce\\Program.cs",
+            "snippet": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\r\n    .AddJwtBearer(options =\u003E\r\n    {\r\n        options.Authority = issuer;\r\n        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters\r\n        {\r\n            ValidateIssuer = true,\r\n            ValidIssuer = issuer,\r\n            ValidateAudience = true,\r\n            ValidAudience = \u0022authenticated\u0022,\r\n            ValidateLifetime = true,\r\n            ValidateIssuerSigningKey = true\r\n        };\r\n        options.MapInboundClaims = false;\r\n    });",
+            "protectedSnippet": "T:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults",
+            "label": "T:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "9377"
+            },
+            "line": 29,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "4122120c-7c12-4289-86d0-0ecc95463b20",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\r\n    .AddJwtBearer(options =\u003E\r\n    {\r\n        options.Authority = issuer;\r\n        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters\r\n        {\r\n            ValidateIssuer = true,\r\n            ValidIssuer = issuer,\r\n            ValidateAudience = true,\r\n            ValidAudience = \u0022authenticated\u0022,\r\n            ValidateLifetime = true,\r\n            ValidateIssuerSigningKey = true\r\n        };\r\n        options.MapInboundClaims = false;\r\n    });",
+              "protected": "F:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme"
+            },
+            "kind": "File",
+            "path": "ECommerce\\Program.cs",
+            "snippet": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\r\n    .AddJwtBearer(options =\u003E\r\n    {\r\n        options.Authority = issuer;\r\n        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters\r\n        {\r\n            ValidateIssuer = true,\r\n            ValidIssuer = issuer,\r\n            ValidateAudience = true,\r\n            ValidAudience = \u0022authenticated\u0022,\r\n            ValidateLifetime = true,\r\n            ValidateIssuerSigningKey = true\r\n        };\r\n        options.MapInboundClaims = false;\r\n    });",
+            "protectedSnippet": "F:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme",
+            "label": "F:Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerDefaults.AuthenticationScheme",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "9377"
+            },
+            "line": 29,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "ce599ec8-8876-4a7d-88d5-80a4b92fb405",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\r\n    .AddJwtBearer(options =\u003E\r\n    {\r\n        options.Authority = issuer;\r\n        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters\r\n        {\r\n            ValidateIssuer = true,\r\n            ValidIssuer = issuer,\r\n            ValidateAudience = true,\r\n            ValidAudience = \u0022authenticated\u0022,\r\n            ValidateLifetime = true,\r\n            ValidateIssuerSigningKey = true\r\n        };\r\n        options.MapInboundClaims = false;\r\n    });",
+              "protected": "T:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions"
+            },
+            "kind": "File",
+            "path": "ECommerce\\Program.cs",
+            "snippet": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\r\n    .AddJwtBearer(options =\u003E\r\n    {\r\n        options.Authority = issuer;\r\n        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters\r\n        {\r\n            ValidateIssuer = true,\r\n            ValidIssuer = issuer,\r\n            ValidateAudience = true,\r\n            ValidAudience = \u0022authenticated\u0022,\r\n            ValidateLifetime = true,\r\n            ValidateIssuerSigningKey = true\r\n        };\r\n        options.MapInboundClaims = false;\r\n    });",
+            "protectedSnippet": "T:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions",
+            "label": "T:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "9377"
+            },
+            "line": 29,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "2306ce71-c061-4c00-b1af-70d89b042589",
+          "ruleId": "Api.0002",
+          "description": "API is available in package Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6. Add package reference to Microsoft.AspNetCore.Authentication.JwtBearer, 8.0.6",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\r\n    .AddJwtBearer(options =\u003E\r\n    {\r\n        options.Authority = issuer;\r\n        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters\r\n        {\r\n            ValidateIssuer = true,\r\n            ValidIssuer = issuer,\r\n            ValidateAudience = true,\r\n            ValidAudience = \u0022authenticated\u0022,\r\n            ValidateLifetime = true,\r\n            ValidateIssuerSigningKey = true\r\n        };\r\n        options.MapInboundClaims = false;\r\n    });",
+              "protected": "M:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions.AddJwtBearer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions})"
+            },
+            "kind": "File",
+            "path": "ECommerce\\Program.cs",
+            "snippet": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)\r\n    .AddJwtBearer(options =\u003E\r\n    {\r\n        options.Authority = issuer;\r\n        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters\r\n        {\r\n            ValidateIssuer = true,\r\n            ValidIssuer = issuer,\r\n            ValidateAudience = true,\r\n            ValidAudience = \u0022authenticated\u0022,\r\n            ValidateLifetime = true,\r\n            ValidateIssuerSigningKey = true\r\n        };\r\n        options.MapInboundClaims = false;\r\n    });",
+            "protectedSnippet": "M:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions.AddJwtBearer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions})",
+            "label": "M:Microsoft.Extensions.DependencyInjection.JwtBearerExtensions.AddJwtBearer(Microsoft.AspNetCore.Authentication.AuthenticationBuilder,System.Action{Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerOptions})",
+            "properties": {
+              "PackageId": "Microsoft.AspNetCore.Authentication.JwtBearer",
+              "PackageNewVersion": "8.0.6",
+              "CharCount": "9377"
+            },
+            "line": 29,
+            "column": 0
+          }
+        },
+        {
+          "incidentId": "03e81ca3-d5e0-4741-894b-e6ce97502dd7",
+          "ruleId": "Api.0001",
+          "description": "API is unavailable in net8.0 ",
+          "projectPath": "ECommerce\\ECommerce.csproj",
+          "state": "Active",
+          "location": {
+            "snippetModel": {
+              "unrestricted": "builder.Services.AddAutoMapper(cfg =\u003E\r\n{\r\n    cfg.AddMaps(typeof(Program).Assembly);\r\n});",
+              "protected": "T:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions"
+            },
+            "kind": "File",
+            "path": "ECommerce\\Program.cs",
+            "snippet": "builder.Services.AddAutoMapper(cfg =\u003E\r\n{\r\n    cfg.AddMaps(typeof(Program).Assembly);\r\n});",
+            "protectedSnippet": "T:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions",
+            "label": "T:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions",
+            "properties": {
+              "CharCount": "9377"
+            },
+            "line": 14,
+            "column": 0
+          }
+        }
+      ],
+      "features": []
+    }
+  ],
+  "rules": {
+    "NuGet.0002": {
+      "id": "NuGet.0002",
+      "isFeature": false,
+      "description": "NuGet package upgrade is recommended for selected target framework.\n\nStandard .NET packages are recommended to have versions matching version of .NET that project targets.\n\nSome other packages also are known to work better for selected target frameworks.",
+      "label": "NuGet package upgrade is recommended",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262530",
+          "isCustom": false
+        }
+      ]
+    },
+    "Project.0002": {
+      "id": "Project.0002",
+      "isFeature": false,
+      "description": "Project\u0027s target framework(s) needs to be changed to the new target framework that you selected for this upgrade.\n\nDuring upgrade target framework will be adjusted to corresponding platform when applicable. In some cases project would result in multiple target frameworks after the upgrade if it was using features that now have their own platforms in modern .NET frameworks (windows, iOS, Android etc).",
+      "label": "Project\u0027s target framework(s) needs to be changed",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Overview of porting from .NET Framework to .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265227",
+          "isCustom": false
+        },
+        {
+          "title": ".NET project SDKs",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2265226",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0003": {
+      "id": "Api.0003",
+      "isFeature": false,
+      "description": "API has a behavioral change in selected .NET version: code and binaries may behave differently at runtime without needing recompilation, but the new behavior might be undesirable and require updates.",
+      "label": "Behavioral change in selected .NET version",
+      "severity": "Potential",
+      "effort": 1
+    },
+    "Api.0002": {
+      "id": "Api.0002",
+      "isFeature": false,
+      "description": "API is source incompatible for selected .NET version: requires code changes to compile successfully when targeting a new version, such as removing obsolete APIs or changing method signatures.",
+      "label": "Source incompatible for selected .NET version",
+      "severity": "Potential",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Breaking changes in .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    },
+    "Api.0001": {
+      "id": "Api.0001",
+      "isFeature": false,
+      "description": "API is binary incompatible for selected .NET version: affects existing binaries, often requiring recompilation, because the API has changed in a way that prevents older binaries from loading or executing.",
+      "label": "Binary incompatible for selected .NET version",
+      "severity": "Mandatory",
+      "effort": 1,
+      "links": [
+        {
+          "title": "Breaking changes in .NET",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2262679",
+          "isCustom": false
+        }
+      ]
+    }
+  }
+}

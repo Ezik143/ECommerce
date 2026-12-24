@@ -18,7 +18,7 @@ public class AddressService : IAddressService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<AddressResponse>> GetMyAddressesAsync(int userId)
+    public async Task<IEnumerable<AddressResponse>> GetAddressesByUserIdAsync(int userId)
     {
         var addresses = await _context.Addresses
             .Where(a => a.UserId == userId)

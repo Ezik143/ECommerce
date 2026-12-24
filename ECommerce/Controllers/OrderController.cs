@@ -1,9 +1,6 @@
 using ECommerce.Model.Dto.Request;
-using ECommerce.Model.Enum;
 using ECommerce.Services;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace ECommerce.Controllers
 {
@@ -12,30 +9,20 @@ namespace ECommerce.Controllers
     public class OrderController : ControllerBase
     {
         private readonly IOrderService _orderService;
-        private readonly IUserService _userService;
 
-        public OrderController(IOrderService orderService, IUserService userService)
+        public OrderController(IOrderService orderService)
         {
             _orderService = orderService;
-            _userService = userService;
         }
 
         [HttpGet]
-        [Authorize]
         public async Task<IActionResult> GetAllOrders()
         {
-            var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-            var currentUser = supabaseUserId != null ? await _userService.GetUserBySupabaseIdAsync(supabaseUserId) : null;
-
-            int? userId = currentUser?.UserId;
-            var role = User.FindFirstValue(ClaimTypes.Role);
-
-            var result = await _orderService.GetAllOrdersAsync(userId, role);
+            var result = await _orderService.GetAllOrdersAsync();
             return Ok(result);
         }
 
         [HttpGet("{id}")]
-        [Authorize(Policy = "OrderOwner")]
         public async Task<IActionResult> GetOrder(int id)
         {
             var result = await _orderService.GetOrderByIdAsync(id);
@@ -45,20 +32,14 @@ namespace ECommerce.Controllers
         }
 
         [HttpPost]
-        [Authorize(Policy = "CustomerOnly")]
         public async Task<IActionResult> CreateOrder(CreateOrderRequest request)
         {
             if (request == null)
                 return BadRequest("Order data is required.");
 
-            var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-            var currentUser = supabaseUserId != null ? await _userService.GetUserBySupabaseIdAsync(supabaseUserId) : null;
-            if (currentUser == null)
-                return Unauthorized("User not found.");
-
             try
             {
-                var result = await _orderService.CreateOrderAsync(request, currentUser.UserId);
+                var result = await _orderService.CreateOrderAsync(request, request.UserId);
                 return Ok(result);
             }
             catch (InvalidOperationException ex)
@@ -68,7 +49,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpPut("{id}")]
-        [Authorize(Policy = "SellerOrOrderManagerOrAdmin")]
         public async Task<IActionResult> UpdateOrder(int id, UpdateOrderRequest request)
         {
             if (request == null)
@@ -81,7 +61,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Policy = "OrderManagerOrAdmin")]
         public async Task<IActionResult> DeleteOrder(int id)
         {
             var deleted = await _orderService.DeleteOrderAsync(id);

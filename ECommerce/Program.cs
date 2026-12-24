@@ -1,11 +1,6 @@
-using ECommerce.Authorization.Handlers;
-using ECommerce.Authorization.Requirements;
 using ECommerce.Data;
 using ECommerce.Model.Entity;
-using ECommerce.Model.Enum;
 using ECommerce.Services;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 
@@ -17,78 +12,11 @@ builder.Services.AddAutoMapper(cfg =>
     cfg.AddMaps(typeof(Program).Assembly);
 });
 
-// Registering the DbContext with PostgreSQL provider (Supabase)
+// Registering the DbContext with PostgreSQL provider
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"));
 });
-
-// Supabase JWT Authentication
-var supabaseProjectUrl = builder.Configuration["Supabase:ProjectUrl"] ?? "";
-var issuer = $"{supabaseProjectUrl}/auth/v1";
-
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.Authority = issuer;
-        options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidIssuer = issuer,
-            ValidateAudience = true,
-            ValidAudience = "authenticated",
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true
-        };
-        options.MapInboundClaims = false;
-    });
-
-builder.Services.AddAuthorization(options =>
-{
-    // Role-based policies
-    options.AddPolicy("AdminOrCustomerSupport", p => p.Requirements.Add(new RoleRequirement(UserRole.Admin, UserRole.CustomerSupport)));
-    options.AddPolicy("CustomerOnly", p =>
-        p.Requirements.Add(new RoleRequirement(UserRole.Customer)));
-
-    options.AddPolicy("SellerOnly", p =>
-        p.Requirements.Add(new RoleRequirement(UserRole.Seller)));
-
-    options.AddPolicy("AdminOnly", p =>
-        p.Requirements.Add(new RoleRequirement(UserRole.Admin)));
-
-    options.AddPolicy("OrderManagerOnly", p =>
-        p.Requirements.Add(new RoleRequirement(UserRole.OrderManager)));
-
-    options.AddPolicy("CustomerSupportOnly", p =>
-        p.Requirements.Add(new RoleRequirement(UserRole.CustomerSupport)));
-
-    options.AddPolicy("SellerOrAdmin", p =>
-        p.Requirements.Add(new RoleRequirement(UserRole.Seller, UserRole.Admin)));
-
-    options.AddPolicy("OrderManagerOrAdmin", p =>
-        p.Requirements.Add(new RoleRequirement(UserRole.OrderManager, UserRole.Admin)));
-
-    options.AddPolicy("SellerOrOrderManagerOrAdmin", p =>
-        p.Requirements.Add(new RoleRequirement(UserRole.Seller, UserRole.OrderManager, UserRole.Admin)));
-
-    options.AddPolicy("StaffOnly", p =>
-        p.Requirements.Add(new RoleRequirement(
-            UserRole.Admin, UserRole.OrderManager, UserRole.CustomerSupport)));
-
-    // Resource-based policies
-    options.AddPolicy("AddressOwner", p =>
-        p.Requirements.Add(new AddressOwnerRequirement()));
-    options.AddPolicy("OrderOwner", p =>
-        p.Requirements.Add(new OrderOwnerRequirement()));
-    options.AddPolicy("ProductOwner", p =>
-        p.Requirements.Add(new ProductOwnerRequirement()));
-});
-
-// Register authorization handlers
-builder.Services.AddTransient<IAuthorizationHandler, RoleAuthorizationHandler>();
-builder.Services.AddTransient<IAuthorizationHandler, AddressAuthorizationHandler>();
-builder.Services.AddTransient<IAuthorizationHandler, OrderAuthorizationHandler>();
-builder.Services.AddTransient<IAuthorizationHandler, ProductAuthorizationHandler>();
 
 // Register services
 builder.Services.AddScoped<IProductService, ProductService>();
@@ -100,18 +28,6 @@ builder.Services.AddScoped<IAddressService, AddressService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProfileService, ProfileService>();
 builder.Services.AddScoped<IOrderItemService, OrderItemService>();
-
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("Frontend", policy =>
-    {
-        policy.SetIsOriginAllowed(origin =>
-            new Uri(origin).Host == "localhost")
-              .AllowAnyHeader()
-              .AllowAnyMethod()
-              .AllowCredentials();
-    });
-});
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -125,38 +41,11 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "ECommerce API",
         Version = "v1",
-        Description = "ASP.NET Core Web API for ECommerce System with Supabase Authentication"
-    });
-
-    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-    {
-        Name = "Authorization",
-        Type = SecuritySchemeType.Http,
-        Scheme = "Bearer",
-        BearerFormat = "JWT",
-        In = ParameterLocation.Header,
-        Description = "Enter your Supabase JWT access token"
-    });
-
-    options.AddSecurityRequirement(new OpenApiSecurityRequirement
-    {
-        {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "Bearer"
-                }
-            },
-            Array.Empty<string>()
-        }
+        Description = "ASP.NET Core Web API for ECommerce System"
     });
 });
 
 var app = builder.Build();
-
-app.UseCors("Frontend");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -170,9 +59,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-app.UseAuthentication();
-app.UseAuthorization();
 
 app.MapControllers();
 

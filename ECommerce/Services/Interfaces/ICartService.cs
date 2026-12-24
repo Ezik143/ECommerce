@@ -4,6 +4,6 @@ namespace ECommerce.Services;
 
 public interface ICartService
 {
-    Task<CartResponse?> GetMyCartAsync(int userId);
-    Task<bool> DeleteCartAsync(int cartId, int userId);
+    Task<CartResponse?> GetCartByUserIdAsync(int userId);
+    Task<bool> DeleteCartAsync(int cartId);
 }

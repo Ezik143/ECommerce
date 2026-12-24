@@ -19,26 +19,9 @@ public class OrderService : IOrderService
         _mapper = mapper;
     }
 
-    public async Task<IEnumerable<OrderResponse>> GetAllOrdersAsync(int? userId = null, string? role = null)
+    public async Task<IEnumerable<OrderResponse>> GetAllOrdersAsync()
     {
-        IQueryable<Order> query = _context.Orders;
-
-        if (role == nameof(UserRole.Seller) && userId.HasValue)
-        {
-            var sellerProductIds = await _context.Products
-                .Where(p => p.SellerId == userId.Value)
-                .Select(p => p.ProductId)
-                .ToListAsync();
-
-            query = query.Where(o => _context.OrderItems
-                .Any(oi => oi.OrderId == o.OrderId && sellerProductIds.Contains(oi.ProductId)));
-        }
-        else if (role == nameof(UserRole.Customer) && userId.HasValue)
-        {
-            query = query.Where(o => o.UserId == userId.Value);
-        }
-
-        var entities = await query.ToListAsync();
+        var entities = await _context.Orders.ToListAsync();
         return await BuildOrderResponses(entities);
     }
 

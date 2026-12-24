@@ -263,9 +263,6 @@ namespace ECommerce.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("UserId"));
 
-                    b.Property<string>("Auth0Id")
-                        .HasColumnType("text");
-
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -299,9 +296,6 @@ namespace ECommerce.Migrations
                         .HasColumnType("integer");
 
                     b.HasKey("UserId");
-
-                    b.HasIndex("Auth0Id")
-                        .IsUnique();
 
                     b.ToTable("User");
                 });

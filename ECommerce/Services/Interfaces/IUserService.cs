@@ -10,6 +10,4 @@ public interface IUserService
     Task<UserResponse> CreateUserAsync(CreateUserRequest request);
     Task<UserResponse?> UpdateUserAsync(int id, UpdateUserRequest request);
     Task<bool> DeleteUserAsync(int id);
-    Task<Model.Entity.User?> GetUserBySupabaseIdAsync(string supabaseUserId);
-    Task<int?> GetUserIdBySupabaseIdAsync(string supabaseUserId);
 }

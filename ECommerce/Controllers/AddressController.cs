@@ -1,9 +1,6 @@
 ﻿using ECommerce.Model.Dto.Request;
-using ECommerce.Model.Enum;
 using ECommerce.Services;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 
 namespace ECommerce.Controllers
 {
@@ -12,57 +9,30 @@ namespace ECommerce.Controllers
     public class AddressController : ControllerBase
     {
         private readonly IAddressService _addressService;
-        private readonly IUserService _userService;
 
-        public AddressController(IAddressService addressService, IUserService userService)
+        public AddressController(IAddressService addressService)
         {
             _addressService = addressService;
-            _userService = userService;
         }
 
-        [HttpGet("MyAddresses")]
-        [Authorize]
-        public async Task<ActionResult<IEnumerable<object>>> GetMyAddresses()
+        [HttpGet("user/{userId:int}")]
+        public async Task<ActionResult<IEnumerable<object>>> GetAddressesByUserId(int userId)
         {
-            var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-            if (string.IsNullOrEmpty(supabaseUserId))
-                return Unauthorized();
-
-            var currentUser = await _userService.GetUserBySupabaseIdAsync(supabaseUserId);
-            if (currentUser == null)
-                return NotFound("User profile not found.");
-
-            var result = await _addressService.GetMyAddressesAsync(currentUser.UserId);
+            var result = await _addressService.GetAddressesByUserIdAsync(userId);
             return Ok(result);
         }
 
         [HttpPost]
-        [Authorize]
-        public async Task<IActionResult> CreateAddress(CreateAddressRequest request)
+        public async Task<IActionResult> CreateAddress(CreateAddressRequest request, [FromQuery] int? userId)
         {
             if (request == null)
                 return BadRequest("Address data is required.");
-
-            int? userId = null;
-            var currentUserRole = User.FindFirstValue(ClaimTypes.Role);
-            if (currentUserRole == nameof(UserRole.Customer))
-            {
-                var supabaseUserId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
-                if (supabaseUserId == null)
-                {
-                    return BadRequest();
-                }
-                var currentUser = await _userService.GetUserBySupabaseIdAsync(supabaseUserId);
-                if (currentUser != null)
-                    userId = currentUser.UserId;
-            }
 
             var result = await _addressService.CreateAddressAsync(request, userId);
             return Ok(result);
         }
 
         [HttpPut("{id}")]
-        [Authorize(Policy = "AddressOwner")]
         public async Task<IActionResult> UpdateAddress(int id, UpdateAddressRequest request)
         {
             if (request == null)
@@ -75,7 +45,6 @@ namespace ECommerce.Controllers
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Policy = "AddressOwner")]
         public async Task<IActionResult> DeleteAddress(int id)
         {
             var deleted = await _addressService.DeleteAddressAsync(id);

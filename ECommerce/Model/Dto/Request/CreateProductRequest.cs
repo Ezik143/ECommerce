@@ -4,6 +4,9 @@ namespace ECommerce.Model.Dto.Request;
 
 public class CreateProductRequest
 {
+    [Range(1, int.MaxValue, ErrorMessage = "Please provide a valid seller")]
+    public int SellerId { get; set; }
+
     [Required(ErrorMessage = "Category is required")]
     [Range(1, int.MaxValue, ErrorMessage = "Please select a valid category")]
     public int CategoryId { get; set; }

@@ -19,10 +19,6 @@ namespace ECommerce.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<User>()
-                .HasIndex(u => u.SupabaseId)
-                .IsUnique();
-
             modelBuilder.Entity<Category>(entity =>
             {
                 entity.HasIndex(c => c.Slug)

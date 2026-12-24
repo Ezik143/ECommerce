@@ -11,5 +11,4 @@ public interface IProductService
     Task<ProductResponse?> UpdateProductAsync(int id, UpdateProductRequest request);
     Task<bool> DeleteProductAsync(int id);
     Task<bool> ProductExistsAsync(int id);
-    Task<bool> IsProductOwnerAsync(int productId, int userId);
 }
