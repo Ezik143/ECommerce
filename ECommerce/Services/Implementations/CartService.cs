@@ -1,4 +1,3 @@
-using AutoMapper;
 using ECommerce.Data;
 using ECommerce.Model.Dto.Response;
 using ECommerce.Model.Entity;
@@ -9,12 +8,9 @@ namespace ECommerce.Services;
 public class CartService : ICartService
 {
     private readonly ApplicationDbContext _context;
-    private readonly IMapper _mapper;
-
-    public CartService(ApplicationDbContext context, IMapper mapper)
+    public CartService(ApplicationDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<CartResponse?> GetCartByUserIdAsync(int userId)
@@ -39,7 +35,14 @@ public class CartService : ICartService
             .Where(ci => ci.CartId == cart.CartId)
             .ToListAsync();
 
-        var responseDto = _mapper.Map<List<CartItemResponse>>(items);
+        var responseDto = items.Select(item => new CartItemResponse
+        {
+            CartItemId = item.CartItemId,
+            CartId = item.CartId,
+            ProductId = item.ProductId,
+            Product = item.Product,
+            Quantity = item.Quantity
+        }).ToList();
 
         return new CartResponse
         {

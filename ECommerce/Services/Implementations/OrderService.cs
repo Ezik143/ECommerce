@@ -1,4 +1,3 @@
-using AutoMapper;
 using ECommerce.Data;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Dto.Response;
@@ -11,12 +10,9 @@ namespace ECommerce.Services;
 public class OrderService : IOrderService
 {
     private readonly ApplicationDbContext _context;
-    private readonly IMapper _mapper;
-
-    public OrderService(ApplicationDbContext context, IMapper mapper)
+    public OrderService(ApplicationDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<IEnumerable<OrderResponse>> GetAllOrdersAsync()
@@ -151,7 +147,13 @@ public class OrderService : IOrderService
                 PaymentMethod = order.Payment.ToString(),
                 ShippingAddress = addresses.GetValueOrDefault(order.ShippingAddressId) ?? string.Empty,
                 CreatedAt = order.OrderDate,
-                Items = _mapper.Map<List<OrderItemResponse>>(items)
+                Items = items.Select(item => new OrderItemResponse
+                {
+                    OrderItemId = item.OrderItemId,
+                    ProductId = item.ProductId,
+                    Product = item.Product,
+                    Quantity = item.Quantity
+                }).ToList()
             };
         }).ToList();
     }

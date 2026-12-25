@@ -1,4 +1,3 @@
-using AutoMapper;
 using ECommerce.Data;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Dto.Response;
@@ -10,12 +9,9 @@ namespace ECommerce.Services;
 public class AddressService : IAddressService
 {
     private readonly ApplicationDbContext _context;
-    private readonly IMapper _mapper;
-
-    public AddressService(ApplicationDbContext context, IMapper mapper)
+    public AddressService(ApplicationDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<IEnumerable<AddressResponse>> GetAddressesByUserIdAsync(int userId)
@@ -24,20 +20,26 @@ public class AddressService : IAddressService
             .Where(a => a.UserId == userId)
             .ToListAsync();
 
-        return _mapper.Map<List<AddressResponse>>(addresses);
+        return addresses.Select(ToResponse).ToList();
     }
 
     public async Task<AddressResponse> CreateAddressAsync(CreateAddressRequest request, int? userId)
     {
-        var entity = _mapper.Map<Address>(request);
-
-        if (userId.HasValue)
-            entity.UserId = userId.Value;
+        var entity = new Address
+        {
+            UserId = userId ?? 0,
+            Street = request.Street,
+            City = request.City,
+            State = request.State,
+            PostalCode = request.PostalCode,
+            Country = request.Country,
+            IsDefault = request.IsDefault
+        };
 
         _context.Addresses.Add(entity);
         await _context.SaveChangesAsync();
 
-        return _mapper.Map<AddressResponse>(entity);
+        return ToResponse(entity);
     }
 
     public async Task<AddressResponse?> UpdateAddressAsync(int id, UpdateAddressRequest request)
@@ -46,10 +48,16 @@ public class AddressService : IAddressService
         if (entity == null)
             return null;
 
-        _mapper.Map(request, entity);
+        entity.AddressId = request.AddressId;
+        entity.Street = request.Street;
+        entity.City = request.City;
+        entity.State = request.State;
+        entity.PostalCode = request.PostalCode;
+        entity.Country = request.Country;
+        entity.IsDefault = request.IsDefault;
         await _context.SaveChangesAsync();
 
-        return _mapper.Map<AddressResponse>(entity);
+        return ToResponse(entity);
     }
 
     public async Task<bool> DeleteAddressAsync(int id)
@@ -62,4 +70,16 @@ public class AddressService : IAddressService
         await _context.SaveChangesAsync();
         return true;
     }
+
+    private static AddressResponse ToResponse(Address address) => new()
+    {
+        AddressId = address.AddressId,
+        UserId = address.UserId,
+        Street = address.Street,
+        City = address.City,
+        State = address.State,
+        PostalCode = address.PostalCode,
+        Country = address.Country,
+        IsDefault = address.IsDefault
+    };
 }

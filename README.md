@@ -10,7 +10,6 @@ The API has no authentication or authorization. All endpoints, including data-ch
 - Product and category catalog
 - Cart, checkout, and order management
 - Address and user profile management
-- Swagger/OpenAPI documentation
 
 ## Requirements
 
@@ -28,8 +27,6 @@ dotnet user-secrets set "Supabase:ProjectUrl" "https://<project-ref>.supabase.co
 dotnet ef database update --project ECommerce/ECommerce.csproj
 dotnet run --project ECommerce/ECommerce.csproj
 ```
-
-In Development, Swagger UI is available at `/swagger`.
 
 ## Project structure
 

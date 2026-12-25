@@ -1,4 +1,3 @@
-using AutoMapper;
 using ECommerce.Data;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Dto.Response;
@@ -10,12 +9,9 @@ namespace ECommerce.Services;
 public class ProductService : IProductService
 {
     private readonly ApplicationDbContext _context;
-    private readonly IMapper _mapper;
-
-    public ProductService(ApplicationDbContext context, IMapper mapper)
+    public ProductService(ApplicationDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<IEnumerable<ProductResponse>> GetAllProductsAsync(int? categoryId = null)
@@ -29,7 +25,7 @@ public class ProductService : IProductService
             query = query.Where(p => p.CategoryId == categoryId.Value);
 
         var entities = await query.ToListAsync();
-        return _mapper.Map<List<ProductResponse>>(entities);
+        return entities.Select(ToResponse).ToList();
     }
 
     public async Task<ProductResponse?> GetProductByIdAsync(int id)
@@ -42,18 +38,27 @@ public class ProductService : IProductService
         if (entity == null)
             return null;
 
-        return _mapper.Map<ProductResponse>(entity);
+        return ToResponse(entity);
     }
 
     public async Task<ProductResponse> CreateProductAsync(CreateProductRequest request, int sellerId)
     {
-        var entity = _mapper.Map<Product>(request);
-        entity.SellerId = sellerId;
+        var entity = new Product
+        {
+            CategoryId = request.CategoryId,
+            SellerId = sellerId,
+            Name = request.Name,
+            Description = request.Description,
+            Price = request.Price,
+            StockQuantity = request.StockQuantity,
+            ImageUrl = request.ImageUrl,
+            CreatedAt = DateTime.UtcNow
+        };
 
         await _context.Products.AddAsync(entity);
         await _context.SaveChangesAsync();
 
-        return _mapper.Map<ProductResponse>(entity);
+        return ToResponse(entity);
     }
 
     public async Task<ProductResponse?> UpdateProductAsync(int id, UpdateProductRequest request)
@@ -66,10 +71,15 @@ public class ProductService : IProductService
         if (entity == null)
             return null;
 
-        _mapper.Map(request, entity);
+        entity.CategoryId = request.CategoryId;
+        entity.Name = request.Name;
+        entity.Description = request.Description;
+        entity.Price = request.Price;
+        entity.StockQuantity = request.StockQuantity;
+        entity.ImageUrl = request.ImageUrl;
         await _context.SaveChangesAsync();
 
-        return _mapper.Map<ProductResponse>(entity);
+        return ToResponse(entity);
     }
 
     public async Task<bool> DeleteProductAsync(int id)
@@ -88,4 +98,18 @@ public class ProductService : IProductService
         return await _context.Products.AnyAsync(p => p.ProductId == id);
     }
 
+    private static ProductResponse ToResponse(Product product) => new()
+    {
+        ProductId = product.ProductId,
+        CategoryId = product.CategoryId,
+        CategoryName = product.Category?.Name ?? string.Empty,
+        SellerId = product.SellerId,
+        SellerName = product.Seller?.FullName ?? string.Empty,
+        Name = product.Name,
+        Description = product.Description,
+        Price = product.Price,
+        StockQuantity = product.StockQuantity,
+        ImageUrl = product.ImageUrl,
+        CreatedAt = product.CreatedAt
+    };
 }

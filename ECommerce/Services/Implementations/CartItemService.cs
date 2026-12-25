@@ -1,4 +1,3 @@
-using AutoMapper;
 using ECommerce.Data;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Dto.Response;
@@ -10,12 +9,9 @@ namespace ECommerce.Services;
 public class CartItemService : ICartItemService
 {
     private readonly ApplicationDbContext _context;
-    private readonly IMapper _mapper;
-
-    public CartItemService(ApplicationDbContext context, IMapper mapper)
+    public CartItemService(ApplicationDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<IEnumerable<CartItemResponse>> GetCartItemsByCartIdAsync(int cartId)
@@ -25,7 +21,7 @@ public class CartItemService : ICartItemService
             .Where(ci => ci.CartId == cartId)
             .ToListAsync();
 
-        return _mapper.Map<List<CartItemResponse>>(entity);
+        return entity.Select(ToResponse).ToList();
     }
 
     public async Task<CartItemResponse?> AddCartItemAsync(AddCartItemRequest request)
@@ -40,11 +36,16 @@ public class CartItemService : ICartItemService
             return null;
         }
 
-        var entity = _mapper.Map<CartItem>(request);
+        var entity = new CartItem
+        {
+            CartId = request.CartId,
+            ProductId = request.ProductId,
+            Quantity = request.Quantity
+        };
         _context.CartItem.Add(entity);
         await _context.SaveChangesAsync();
 
-        return _mapper.Map<CartItemResponse>(entity);
+        return ToResponse(entity);
     }
 
     public async Task<CartItemResponse?> UpdateCartItemAsync(int id, UpdateCartItemRequest request)
@@ -66,7 +67,7 @@ public class CartItemService : ICartItemService
             await _context.SaveChangesAsync();
         }
 
-        return _mapper.Map<CartItemResponse>(entity);
+        return ToResponse(entity);
     }
 
     public async Task<bool> DeleteCartItemAsync(int id)
@@ -87,4 +88,13 @@ public class CartItemService : ICartItemService
 
         return true;
     }
+
+    private static CartItemResponse ToResponse(CartItem item) => new()
+    {
+        CartItemId = item.CartItemId,
+        CartId = item.CartId,
+        ProductId = item.ProductId,
+        Product = item.Product,
+        Quantity = item.Quantity
+    };
 }

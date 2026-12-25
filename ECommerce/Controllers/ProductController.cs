@@ -1,4 +1,3 @@
-using AutoMapper;
 using ECommerce.Data;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Dto.Response;
@@ -13,13 +12,11 @@ namespace ECommerce.Controllers
     public class ProductController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
-        private readonly IMapper _mapper;
         private readonly ILogger<ProductController> _logger;
 
-        public ProductController(ApplicationDbContext context, IMapper mapper, ILogger<ProductController> logger)
+        public ProductController(ApplicationDbContext context, ILogger<ProductController> logger)
         {
             _context = context;
-            _mapper = mapper;
             _logger = logger;
         }
 
@@ -38,7 +35,7 @@ namespace ECommerce.Controllers
 
                 var entities = await query.ToListAsync();
 
-                var dto = _mapper.Map<List<ProductResponse>>(entities);
+                var dto = entities.Select(ToResponse).ToList();
 
                 return Ok(dto);
             }
@@ -62,7 +59,7 @@ namespace ECommerce.Controllers
                 if (entity == null)
                     return NotFound();
 
-                var dto = _mapper.Map<ProductResponse>(entity);
+                var dto = ToResponse(entity);
 
                 return Ok(dto);
             }
@@ -81,13 +78,22 @@ namespace ECommerce.Controllers
                 if (request == null)
                     return BadRequest(new { message = "Product data is required." });
 
-                var entity = _mapper.Map<Product>(request);
-                entity.SellerId = request.SellerId;
+                var entity = new Product
+                {
+                    SellerId = request.SellerId,
+                    CategoryId = request.CategoryId,
+                    Name = request.Name,
+                    Description = request.Description,
+                    Price = request.Price,
+                    StockQuantity = request.StockQuantity,
+                    ImageUrl = request.ImageUrl,
+                    CreatedAt = DateTime.UtcNow
+                };
 
                 await _context.Products.AddAsync(entity);
                 await _context.SaveChangesAsync();
 
-                var dto = _mapper.Map<ProductResponse>(entity);
+                var dto = ToResponse(entity);
                 return Ok(dto);
             }
             catch (Exception ex)
@@ -114,10 +120,15 @@ namespace ECommerce.Controllers
                 if (entity == null)
                     return NotFound();
 
-                _mapper.Map(request, entity);
+                entity.CategoryId = request.CategoryId;
+                entity.Name = request.Name;
+                entity.Description = request.Description;
+                entity.Price = request.Price;
+                entity.StockQuantity = request.StockQuantity;
+                entity.ImageUrl = request.ImageUrl;
                 await _context.SaveChangesAsync();
 
-                var dto = _mapper.Map<ProductResponse>(entity);
+                var dto = ToResponse(entity);
                 return Ok(dto);
             }
             catch (Exception ex)
@@ -148,5 +159,20 @@ namespace ECommerce.Controllers
                 return StatusCode(500, new { message = "Failed to delete product" });
             }
         }
+
+        private static ProductResponse ToResponse(Product product) => new()
+        {
+            ProductId = product.ProductId,
+            CategoryId = product.CategoryId,
+            CategoryName = product.Category?.Name ?? string.Empty,
+            SellerId = product.SellerId,
+            SellerName = product.Seller?.FullName ?? string.Empty,
+            Name = product.Name,
+            Description = product.Description,
+            Price = product.Price,
+            StockQuantity = product.StockQuantity,
+            ImageUrl = product.ImageUrl,
+            CreatedAt = product.CreatedAt
+        };
     }
 }

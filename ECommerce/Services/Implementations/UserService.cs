@@ -1,4 +1,3 @@
-using AutoMapper;
 using ECommerce.Data;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Dto.Response;
@@ -10,18 +9,15 @@ namespace ECommerce.Services;
 public class UserService : IUserService
 {
     private readonly ApplicationDbContext _context;
-    private readonly IMapper _mapper;
-
-    public UserService(ApplicationDbContext context, IMapper mapper)
+    public UserService(ApplicationDbContext context)
     {
         _context = context;
-        _mapper = mapper;
     }
 
     public async Task<IEnumerable<UserResponse>> GetAllUsersAsync()
     {
         var entities = await _context.User.ToListAsync();
-        return _mapper.Map<List<UserResponse>>(entities);
+        return entities.Select(ToResponse).ToList();
     }
 
     public async Task<UserResponse?> GetUserByIdAsync(int id)
@@ -29,15 +25,21 @@ public class UserService : IUserService
         var entity = await _context.User.FindAsync(id);
         if (entity == null)
             return null;
-        return _mapper.Map<UserResponse>(entity);
+        return ToResponse(entity);
     }
 
     public async Task<UserResponse> CreateUserAsync(CreateUserRequest request)
     {
-        var entity = _mapper.Map<User>(request);
+        var entity = new User
+        {
+            Email = request.Email,
+            FullName = request.FullName,
+            Role = request.Role,
+            CreatedAt = DateTime.UtcNow
+        };
         _context.User.Add(entity);
         await _context.SaveChangesAsync();
-        return _mapper.Map<UserResponse>(entity);
+        return ToResponse(entity);
     }
 
     public async Task<UserResponse?> UpdateUserAsync(int id, UpdateUserRequest request)
@@ -46,9 +48,12 @@ public class UserService : IUserService
         if (entity == null)
             return null;
 
-        _mapper.Map(request, entity);
+        entity.UserId = request.UserId;
+        entity.Email = request.Email;
+        entity.FullName = request.FullName;
+        entity.Role = request.Role;
         await _context.SaveChangesAsync();
-        return _mapper.Map<UserResponse>(entity);
+        return ToResponse(entity);
     }
 
     public async Task<bool> DeleteUserAsync(int id)
@@ -62,4 +67,12 @@ public class UserService : IUserService
         return true;
     }
 
+    private static UserResponse ToResponse(User user) => new()
+    {
+        UserId = user.UserId,
+        Email = user.Email,
+        FullName = user.FullName,
+        Role = user.Role,
+        CreatedAt = user.CreatedAt
+    };
 }

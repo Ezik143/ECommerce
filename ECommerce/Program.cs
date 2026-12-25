@@ -2,15 +2,9 @@ using ECommerce.Data;
 using ECommerce.Model.Entity;
 using ECommerce.Services;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi.Models;
+using Riok.Mapperly.Abstractions;
 
 var builder = WebApplication.CreateBuilder(args);
-
-// Registering AutoMapper and scanning the assembly for profiles
-builder.Services.AddAutoMapper(cfg =>
-{
-    cfg.AddMaps(typeof(Program).Assembly);
-});
 
 // Registering the DbContext with PostgreSQL provider
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -29,34 +23,17 @@ builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IProfileService, ProfileService>();
 builder.Services.AddScoped<IOrderItemService, OrderItemService>();
 
+
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
     });
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen(options =>
-{
-    options.SwaggerDoc("v1", new OpenApiInfo
-    {
-        Title = "ECommerce API",
-        Version = "v1",
-        Description = "ASP.NET Core Web API for ECommerce System"
-    });
-});
+
+
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "ECommerce API v1");
-        options.RoutePrefix = string.Empty; // Serve Swagger UI at root
-    });
-}
 
 app.UseHttpsRedirection();
 
