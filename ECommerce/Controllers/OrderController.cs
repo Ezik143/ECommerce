@@ -54,7 +54,7 @@ namespace ECommerce.Controllers
             if (request == null)
                 return BadRequest("Order data is required.");
 
-            var result = await _orderService.UpdateOrderStatusAsync(id, request.Status);
+            var result = await _orderService.UpdateOrderStatusAsync(id, request);
             if (result == null)
                 return NotFound();
             return Ok(result);

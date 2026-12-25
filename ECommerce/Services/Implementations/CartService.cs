@@ -1,4 +1,5 @@
 using ECommerce.Data;
+using ECommerce.Mappers;
 using ECommerce.Model.Dto.Response;
 using ECommerce.Model.Entity;
 using Microsoft.EntityFrameworkCore;
@@ -8,9 +9,14 @@ namespace ECommerce.Services;
 public class CartService : ICartService
 {
     private readonly ApplicationDbContext _context;
-    public CartService(ApplicationDbContext context)
+    private readonly CartMapper _cartMapper;
+    private readonly CartItemMapper _cartItemMapper;
+
+    public CartService(ApplicationDbContext context, CartMapper cartMapper, CartItemMapper cartItemMapper)
     {
         _context = context;
+        _cartMapper = cartMapper;
+        _cartItemMapper = cartItemMapper;
     }
 
     public async Task<CartResponse?> GetCartByUserIdAsync(int userId)
@@ -35,24 +41,11 @@ public class CartService : ICartService
             .Where(ci => ci.CartId == cart.CartId)
             .ToListAsync();
 
-        var responseDto = items.Select(item => new CartItemResponse
-        {
-            CartItemId = item.CartItemId,
-            CartId = item.CartId,
-            ProductId = item.ProductId,
-            Product = item.Product,
-            Quantity = item.Quantity
-        }).ToList();
-
-        return new CartResponse
-        {
-            CartId = cart.CartId,
-            UserId = cart.UserId,
-            Items = responseDto,
-            TotalAmount = responseDto.Sum(i => i.Product?.Price ?? 0 * i.Quantity),
-            CreatedAt = cart.CreatedAt,
-            UpdatedAt = cart.UpdatedAt,
-        };
+        var responseDto = items.Select(_cartItemMapper.ToDto).ToList();
+        var response = _cartMapper.ToDto(cart);
+        response.Items = responseDto;
+        response.TotalAmount = responseDto.Sum(i => i.Product?.Price ?? 0 * i.Quantity);
+        return response;
     }
 
     public async Task<bool> DeleteCartAsync(int cartId)

@@ -1,4 +1,5 @@
 using ECommerce.Data;
+using ECommerce.Mappers;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Entity;
 using ECommerce.Model.Enum;
@@ -8,10 +9,14 @@ namespace ECommerce.Services;
 public class ProfileService : IProfileService
 {
     private readonly ApplicationDbContext _context;
+    private readonly UserMapper _userMapper;
+    private readonly AddressMapper _addressMapper;
 
-    public ProfileService(ApplicationDbContext context)
+    public ProfileService(ApplicationDbContext context, UserMapper userMapper, AddressMapper addressMapper)
     {
         _context = context;
+        _userMapper = userMapper;
+        _addressMapper = addressMapper;
     }
 
     public async Task<User?> GetProfileAsync(int userId)
@@ -24,10 +29,7 @@ public class ProfileService : IProfileService
         var user = await _context.User.FindAsync(userId)
             ?? throw new InvalidOperationException("User not found");
 
-        user.FirstName = request.FirstName;
-        user.MiddleName = request.MiddleName;
-        user.LastName = request.LastName;
-        user.PhoneNumber = request.PhoneNumber;
+        _userMapper.UpdateProfile(request, user);
         user.FullName = $"{request.FirstName} {request.MiddleName + " "}{request.LastName}".Trim();
         user.HasCompletedProfile = true;
 
@@ -37,16 +39,9 @@ public class ProfileService : IProfileService
             !string.IsNullOrEmpty(request.PostalCode) ||
             !string.IsNullOrEmpty(request.Country))
         {
-            var address = new Address
-            {
-                UserId = user.UserId,
-                Street = request.Street ?? "",
-                City = request.City ?? "",
-                State = request.State ?? "",
-                PostalCode = request.PostalCode ?? "",
-                Country = request.Country ?? "",
-                IsDefault = true
-            };
+            var address = _addressMapper.ToEntity(request);
+            address.UserId = user.UserId;
+            address.IsDefault = true;
             _context.Add(address);
         }
 

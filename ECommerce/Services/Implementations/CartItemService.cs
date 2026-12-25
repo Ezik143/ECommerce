@@ -1,4 +1,5 @@
 using ECommerce.Data;
+using ECommerce.Mappers;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Dto.Response;
 using ECommerce.Model.Entity;
@@ -9,9 +10,12 @@ namespace ECommerce.Services;
 public class CartItemService : ICartItemService
 {
     private readonly ApplicationDbContext _context;
-    public CartItemService(ApplicationDbContext context)
+    private readonly CartItemMapper _cartItemMapper;
+
+    public CartItemService(ApplicationDbContext context, CartItemMapper cartItemMapper)
     {
         _context = context;
+        _cartItemMapper = cartItemMapper;
     }
 
     public async Task<IEnumerable<CartItemResponse>> GetCartItemsByCartIdAsync(int cartId)
@@ -21,7 +25,7 @@ public class CartItemService : ICartItemService
             .Where(ci => ci.CartId == cartId)
             .ToListAsync();
 
-        return entity.Select(ToResponse).ToList();
+        return entity.Select(_cartItemMapper.ToDto).ToList();
     }
 
     public async Task<CartItemResponse?> AddCartItemAsync(AddCartItemRequest request)
@@ -36,16 +40,11 @@ public class CartItemService : ICartItemService
             return null;
         }
 
-        var entity = new CartItem
-        {
-            CartId = request.CartId,
-            ProductId = request.ProductId,
-            Quantity = request.Quantity
-        };
+        var entity = _cartItemMapper.ToEntity(request);
         _context.CartItem.Add(entity);
         await _context.SaveChangesAsync();
 
-        return ToResponse(entity);
+        return _cartItemMapper.ToDto(entity);
     }
 
     public async Task<CartItemResponse?> UpdateCartItemAsync(int id, UpdateCartItemRequest request)
@@ -57,7 +56,7 @@ public class CartItemService : ICartItemService
         if (entity == null)
             return null;
 
-        entity.Quantity = request.Quantity;
+        _cartItemMapper.UpdateEntity(request, entity);
         await _context.SaveChangesAsync();
 
         var cart = await _context.Cart.FindAsync(entity.CartId);
@@ -67,7 +66,7 @@ public class CartItemService : ICartItemService
             await _context.SaveChangesAsync();
         }
 
-        return ToResponse(entity);
+        return _cartItemMapper.ToDto(entity);
     }
 
     public async Task<bool> DeleteCartItemAsync(int id)
@@ -88,13 +87,4 @@ public class CartItemService : ICartItemService
 
         return true;
     }
-
-    private static CartItemResponse ToResponse(CartItem item) => new()
-    {
-        CartItemId = item.CartItemId,
-        CartId = item.CartId,
-        ProductId = item.ProductId,
-        Product = item.Product,
-        Quantity = item.Quantity
-    };
 }

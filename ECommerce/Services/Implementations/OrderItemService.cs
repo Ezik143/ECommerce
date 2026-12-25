@@ -1,4 +1,5 @@
 using ECommerce.Data;
+using ECommerce.Mappers;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Dto.Response;
 using ECommerce.Model.Entity;
@@ -9,9 +10,12 @@ namespace ECommerce.Services;
 public class OrderItemService : IOrderItemService
 {
     private readonly ApplicationDbContext _context;
-    public OrderItemService(ApplicationDbContext context)
+    private readonly OrderItemMapper _orderItemMapper;
+
+    public OrderItemService(ApplicationDbContext context, OrderItemMapper orderItemMapper)
     {
         _context = context;
+        _orderItemMapper = orderItemMapper;
     }
 
     public async Task<IEnumerable<OrderItemResponse>> GetAllOrderItemsAsync()
@@ -19,7 +23,7 @@ public class OrderItemService : IOrderItemService
         var items = await _context.OrderItems
             .Include(oi => oi.Product)
             .ToListAsync();
-        return items.Select(ToResponse).ToList();
+        return items.Select(_orderItemMapper.ToDto).ToList();
     }
 
     public async Task<OrderItemResponse?> GetOrderItemByIdAsync(int id)
@@ -31,7 +35,7 @@ public class OrderItemService : IOrderItemService
         if (entity == null)
             return null;
 
-        return ToResponse(entity);
+        return _orderItemMapper.ToDto(entity);
     }
 
     public async Task<IEnumerable<OrderItemResponse>> GetOrderItemsByOrderIdAsync(int orderId)
@@ -41,24 +45,18 @@ public class OrderItemService : IOrderItemService
             .Include(oi => oi.Product)
             .ToListAsync();
 
-        return entities.Select(ToResponse).ToList();
+        return entities.Select(_orderItemMapper.ToDto).ToList();
     }
 
     public async Task<OrderItemResponse> CreateOrderItemAsync(CreateOrderItemRequest request)
     {
-        var entity = new OrderItem
-        {
-            OrderId = request.OrderId,
-            ProductId = request.ProductId,
-            Quantity = request.Quantity,
-            UnitPrice = request.UnitPrice
-        };
+        var entity = _orderItemMapper.ToEntity(request);
         entity.TotalPrice = entity.Quantity * entity.UnitPrice;
 
         _context.OrderItems.Add(entity);
         await _context.SaveChangesAsync();
 
-        return ToResponse(entity);
+        return _orderItemMapper.ToDto(entity);
     }
 
     public async Task<OrderItemResponse?> UpdateOrderItemAsync(int id, UpdateOrderItemRequest request)
@@ -70,13 +68,11 @@ public class OrderItemService : IOrderItemService
         if (entity == null)
             return null;
 
-        entity.OrderItemId = request.OrderItemId;
-        entity.Quantity = request.Quantity;
-        entity.UnitPrice = request.UnitPrice;
+        _orderItemMapper.UpdateEntity(request, entity);
         entity.TotalPrice = entity.Quantity * entity.UnitPrice;
         await _context.SaveChangesAsync();
 
-        return ToResponse(entity);
+        return _orderItemMapper.ToDto(entity);
     }
 
     public async Task<bool> DeleteOrderItemAsync(int id)
@@ -89,12 +85,4 @@ public class OrderItemService : IOrderItemService
         await _context.SaveChangesAsync();
         return true;
     }
-
-    private static OrderItemResponse ToResponse(OrderItem item) => new()
-    {
-        OrderItemId = item.OrderItemId,
-        ProductId = item.ProductId,
-        Product = item.Product,
-        Quantity = item.Quantity
-    };
 }

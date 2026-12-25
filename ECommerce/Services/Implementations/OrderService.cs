@@ -1,4 +1,5 @@
 using ECommerce.Data;
+using ECommerce.Mappers;
 using ECommerce.Model.Dto.Request;
 using ECommerce.Model.Dto.Response;
 using ECommerce.Model.Entity;
@@ -10,9 +11,14 @@ namespace ECommerce.Services;
 public class OrderService : IOrderService
 {
     private readonly ApplicationDbContext _context;
-    public OrderService(ApplicationDbContext context)
+    private readonly OrderMapper _orderMapper;
+    private readonly OrderItemMapper _orderItemMapper;
+
+    public OrderService(ApplicationDbContext context, OrderMapper orderMapper, OrderItemMapper orderItemMapper)
     {
         _context = context;
+        _orderMapper = orderMapper;
+        _orderItemMapper = orderItemMapper;
     }
 
     public async Task<IEnumerable<OrderResponse>> GetAllOrdersAsync()
@@ -50,19 +56,15 @@ public class OrderService : IOrderService
             .Where(p => productIds.Contains(p.ProductId))
             .ToDictionaryAsync(p => p.ProductId, p => p.Price);
 
-        var entity = new Order
-        {
-            UserId = userId,
-            ShippingAddressId = request.ShippingAddressId,
-            TotalAmount = cartItems.Sum(ci =>
+        var entity = _orderMapper.ToEntity(request);
+        entity.UserId = userId;
+        entity.TotalAmount = cartItems.Sum(ci =>
             {
                 var price = products.GetValueOrDefault(ci.ProductId, 0);
                 return price * ci.Quantity;
-            }),
-            Payment = System.Enum.Parse<PaymentMethod>(request.PaymentMethod),
-            PaymentStatus = OrderStatus.PendingPayment,
-            OrderDate = DateTime.UtcNow,
-        };
+            });
+        entity.PaymentStatus = OrderStatus.PendingPayment;
+        entity.OrderDate = DateTime.UtcNow;
 
         _context.Orders.Add(entity);
         await _context.SaveChangesAsync();
@@ -84,15 +86,15 @@ public class OrderService : IOrderService
         return result.First()!;
     }
 
-    public async Task<OrderResponse?> UpdateOrderStatusAsync(int id, string? status)
+    public async Task<OrderResponse?> UpdateOrderStatusAsync(int id, UpdateOrderRequest request)
     {
         var entity = await _context.Orders.FindAsync(id);
         if (entity == null)
             return null;
 
-        if (!string.IsNullOrEmpty(status))
+        if (!string.IsNullOrEmpty(request.Status))
         {
-            entity.PaymentStatus = System.Enum.Parse<OrderStatus>(status);
+            _orderMapper.UpdateEntity(request, entity);
         }
 
         await _context.SaveChangesAsync();
@@ -138,23 +140,12 @@ public class OrderService : IOrderService
         {
             var items = itemsByOrderId.GetValueOrDefault(order.OrderId) ?? new List<OrderItem>();
 
-            return new OrderResponse
-            {
-                OrderId = order.OrderId,
-                UserId = order.UserId,
-                Status = order.PaymentStatus.ToString(),
-                TotalAmount = order.TotalAmount,
-                PaymentMethod = order.Payment.ToString(),
-                ShippingAddress = addresses.GetValueOrDefault(order.ShippingAddressId) ?? string.Empty,
-                CreatedAt = order.OrderDate,
-                Items = items.Select(item => new OrderItemResponse
-                {
-                    OrderItemId = item.OrderItemId,
-                    ProductId = item.ProductId,
-                    Product = item.Product,
-                    Quantity = item.Quantity
-                }).ToList()
-            };
+            var response = _orderMapper.ToDto(order);
+            response.Status = order.PaymentStatus.ToString();
+            response.PaymentMethod = order.Payment.ToString();
+            response.ShippingAddress = addresses.GetValueOrDefault(order.ShippingAddressId) ?? string.Empty;
+            response.Items = items.Select(_orderItemMapper.ToDto).ToList();
+            return response;
         }).ToList();
     }
 }
